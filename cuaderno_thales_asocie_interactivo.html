@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cuaderno Interactivo - Teorema de Thales</title>
+
+<style>
+
+:root{
+    --azul:#0033A0;
+    --amarillo:#F2A900;
+    --gris:#F5F5F5;
+    --texto:#222;
+    --verde:#28a745;
+    --rojo:#dc3545;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:white;
+    color:var(--texto);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+
+.diagram-container{
+
+background:white;
+padding:15px;
+margin-bottom:25px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+border:2px solid #ddd;
+border-radius:10px;
+
+}
+
+.diagram-container svg{
+
+max-width:100%;
+height:auto;
+
+}
+
+
+
+/* ==========================
+   ENCABEZADO
+========================== */
+
+header{
+    background:var(--azul);
+    color:white;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+header h1{
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:.95rem;
+}
+
+/* ==========================
+   MENÚ
+========================== */
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    background:white;
+    border-bottom:3px solid var(--amarillo);
+}
+
+nav button{
+    border:none;
+    background:white;
+    padding:15px 20px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    color:var(--azul);
+    transition:.3s;
+}
+
+nav button:hover{
+    background:var(--amarillo);
+}
+
+nav button.active{
+    background:var(--azul);
+    color:white;
+}
+
+/* ==========================
+   CONTENIDO
+========================== */
+
+main{
+    flex:1;
+    padding:20px;
+}
+
+.tab{
+    display:none;
+    animation:fade .3s;
+}
+
+.tab.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.section-header{
+    margin-bottom:15px;
+    padding:15px;
+    border-left:6px solid var(--amarillo);
+    background:var(--gris);
+    border-radius:8px;
+}
+
+.section-header h2{
+    color:var(--azul);
+}
+
+.section-header p{
+    margin-top:8px;
+}
+
+/* ==========================
+   CONTENEDOR DE ACTIVIDADES
+========================== */
+
+.activity-container{
+    background:white;
+    border:2px dashed #bbb;
+    border-radius:10px;
+    padding:25px;
+    min-height:400px;
+}
+
+.placeholder{
+    text-align:center;
+    color:#777;
+    padding:50px 20px;
+}
+
+.placeholder h3{
+    margin-bottom:15px;
+}
+
+
+/* ==========================
+   ASOCIE
+========================== */
+
+#matchGame{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.column{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:420px;
+    max-width:100%;
+}
+
+.card{
+    background:#F5F5F5;
+    border:2px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+}
+
+.card.selected{
+    border:3px solid #0033A0;
+    background:#dbe8ff;
+}
+
+.card.correct{
+    background:#28a745;
+    color:white;
+    border:none;
+}
+
+.card.wrong{
+    background:#dc3545;
+    color:white;
+    border:none;
+}
+
+.resetBtn{
+    background:#0033A0;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+.resetBtn:hover{
+    background:#00257a;
+}
+
+
+/* ==========================
+   ASOCIE - FIGURA INTERACTIVA
+========================== */
+
+#asocieSVG{
+    touch-action:manipulation;
+}
+
+#asocieSVG .asocie-segment{
+    stroke:#777;
+    stroke-width:10;
+    stroke-linecap:round;
+    cursor:pointer;
+    transition:stroke .2s, stroke-width .2s, filter .2s;
+}
+
+#asocieSVG .asocie-label{
+    fill:#444;
+    cursor:pointer;
+    user-select:none;
+    transition:fill .2s, font-size .2s;
+}
+
+#asocieSVG .pair-active-ab{
+    stroke:#7b2cbf !important;
+    stroke-width:14 !important;
+    filter:drop-shadow(0 0 4px rgba(123,44,191,.45));
+}
+
+#asocieSVG .pair-active-bc{
+    stroke:#e67e22 !important;
+    stroke-width:14 !important;
+    filter:drop-shadow(0 0 4px rgba(230,126,34,.45));
+}
+
+#asocieSVG .label-active-ab{
+    fill:#7b2cbf !important;
+    font-size:21px;
+}
+
+#asocieSVG .label-active-bc{
+    fill:#c75f00 !important;
+    font-size:21px;
+}
+
+/* ==========================
+   PROPORCIONES
+========================== */
+
+.exercise-box{
+
+border:1px solid #ddd;
+border-radius:10px;
+padding:20px;
+margin-bottom:20px;
+background:#fafafa;
+
+}
+
+.exercise-box h4{
+    color:#0033A0;
+    margin-bottom:10px;
+}
+
+.exercise-box input{
+
+padding:8px;
+font-size:1rem;
+margin-right:10px;
+margin-top:10px;
+
+}
+
+.exercise-box button{
+
+background:#F2A900;
+border:none;
+padding:8px 12px;
+cursor:pointer;
+font-weight:bold;
+
+}
+
+.exercise-box span{
+
+display:block;
+margin-top:10px;
+font-weight:bold;
+
+}
+
+/* ==========================
+   QUIZ
+========================== */
+
+.question-box{
+
+background:#fafafa;
+border:1px solid #ddd;
+
+padding:20px;
+margin-bottom:20px;
+
+border-radius:10px;
+
+}
+
+.question-box h4{
+
+margin-bottom:15px;
+color:#0033A0;
+
+}
+
+.option{
+
+display:block;
+
+width:100%;
+
+margin:8px 0;
+
+padding:10px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+background:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+text-align:left;
+
+}
+
+.option:hover{
+
+background:#f2f2f2;
+
+}
+
+.option.correct{
+
+background:#28a745;
+color:white;
+border:none;
+
+}
+
+.option.incorrect{
+
+background:#dc3545;
+color:white;
+border:none;
+
+}
+
+.feedback{
+
+margin-top:10px;
+font-weight:bold;
+
+}
+
+/* ==========================
+   FIGURAS DEL QUIZ
+========================== */
+
+.quiz-figure{
+
+display:flex;
+justify-content:center;
+
+margin-bottom:15px;
+
+padding:10px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+background:white;
+
+}
+
+.quiz-figure svg{
+
+max-width:100%;
+
+height:auto;
+
+}
+
+
+/* ==========================
+   CONTENIDO
+========================== */
+
+main{
+    flex:1;
+    padding:20px;
+}
+
+.tab{
+    display:none;
+}
+
+.tab.active{
+    display:block;
+}
+
+/* ==========================
+   ASOCIE
+========================== */
+
+.diagram-container{
+
+    background:white;
+    padding:15px;
+    margin-bottom:25px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    border:2px solid #ddd;
+    border-radius:10px;
+
+}
+
+.diagram-container svg{
+
+    max-width:100%;
+    height:auto;
+
+}
+
+#matchGame{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.column{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:420px;
+    max-width:100%;
+}
+
+.card{
+    background:#F5F5F5;
+    border:2px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+}
+
+.card.selected{
+    border:3px solid #0033A0;
+    background:#dbe8ff;
+}
+
+.card.correct{
+    background:#28a745;
+    color:white;
+}
+
+.card.wrong{
+    background:#dc3545;
+    color:white;
+}
+
+.resetBtn{
+    background:#0033A0;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+
+
+/* ==========================
+   PROGRESO
+========================== */
+
+footer{
+    background:white;
+    border-top:2px solid #ddd;
+    padding:15px;
+}
+
+.progress-wrapper{
+    width:100%;
+    max-width:900px;
+    height:22px;
+    background:#ddd;
+    margin:auto;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:20%;
+    height:100%;
+    background:var(--verde);
+    transition:.4s;
+}
+
+.progress-text{
+    text-align:center;
+    margin-top:8px;
+    font-weight:bold;
+}
+
+
+
+/* ==========================
+   ANIMACIÓN
+========================== */
+
+.animacion-container{
+
+display:flex;
+justify-content:center;
+
+margin-bottom:20px;
+
+}
+
+.animacion-container svg{
+
+max-width:100%;
+height:auto;
+
+background:white;
+
+border:1px solid #ddd;
+border-radius:10px;
+
+}
+
+.panel-control{
+
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+
+margin-bottom:20px;
+
+}
+
+.panel-control button{
+
+background:#0033A0;
+color:white;
+
+border:none;
+
+padding:10px 18px;
+
+cursor:pointer;
+
+border-radius:8px;
+
+font-size:1rem;
+
+}
+
+.panel-control button:hover{
+
+background:#00257a;
+
+}
+
+.panel-datos{
+
+background:#F5F5F5;
+
+padding:15px;
+
+border-radius:10px;
+
+margin-bottom:20px;
+
+text-align:center;
+
+font-weight:bold;
+
+}
+
+.explicacion{
+
+padding:15px;
+
+background:#fff8e6;
+
+border-left:6px solid #F2A900;
+
+border-radius:8px;
+
+}
+
+
+/* ==========================
+   ANIMACIÓN THALES
+========================== */
+
+.animacion-container{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.animacion-container svg{
+
+    max-width:100%;
+    height:auto;
+
+    background:white;
+
+    border:2px solid #ddd;
+    border-radius:10px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.1);
+
+}
+
+.panel-control{
+
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+
+    margin-bottom:20px;
+
+}
+
+.panel-control button{
+
+    background:#0033A0;
+    color:white;
+
+    border:none;
+
+    padding:12px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.panel-control button:hover{
+
+    background:#00257a;
+
+}
+
+.panel-datos{
+
+    background:#F5F5F5;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+    font-size:1.1rem;
+
+    font-weight:bold;
+
+}
+
+.explicacion{
+
+    background:#FFF7E0;
+
+    border-left:6px solid #F2A900;
+
+    border-radius:8px;
+
+    padding:15px;
+
+    line-height:1.5;
+
+}
+
+/* Etiquetas SVG */
+
+#thalesSVG text{
+
+    font-family:Arial, sans-serif;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .panel-control{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .panel-control button{
+
+        width:220px;
+
+    }
+
+}
+`
+
+
+/* ==========================
+   INTERACTIVO THALES
+========================== */
+.thales-interactive{overflow:hidden;}
+.thales-legend{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:5px 0 18px;font-weight:bold;}
+.legend-item{display:flex;align-items:center;gap:8px;}
+.legend-line{display:inline-block;width:34px;height:6px;border-radius:4px;}
+.color-ab{background:#7b2cbf;}
+.color-bc{background:#e67e22;}
+#thalesSVG{width:100%;max-width:760px;height:auto;}
+#thalesSVG .parallel-line{stroke:#0033A0;stroke-width:3.5;}
+#thalesSVG .transversal-base,#thalesSVG .transversal-mobile{stroke:#777;stroke-width:3;}
+#thalesSVG .segment-ab{stroke:#7b2cbf;stroke-width:8;stroke-linecap:round;}
+#thalesSVG .segment-bc{stroke:#e67e22;stroke-width:8;stroke-linecap:round;}
+#thalesSVG .point-thales{fill:#F2A900;stroke:white;stroke-width:2;}
+#thalesSVG .point-label{font-size:19px;font-weight:bold;fill:#222;}
+#thalesSVG .measure-label{font-size:17px;font-weight:bold;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;}
+#thalesSVG .measure-ab{fill:#7b2cbf;}
+#thalesSVG .measure-bc{fill:#c75f00;}
+#thalesSVG .parallel-label{font-size:18px;font-weight:bold;fill:#0033A0;}
+.slider-panel{max-width:760px;margin:0 auto 22px;padding:15px 18px;background:#f7f7f7;border-radius:10px;text-align:center;}
+.slider-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-top:10px;font-size:.9rem;color:#555;}
+#transversalSlider{width:100%;accent-color:#0033A0;cursor:pointer;}
+.slider-help{margin-top:8px;font-size:.9rem;color:#666;}
+.medidas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:0 auto 18px;}
+.medida-card{padding:16px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;border:2px solid #ddd;background:#fff;}
+.medida-label{grid-column:1 / -1;font-size:.9rem;color:#555;}
+.color-ab-card{border-color:#7b2cbf;} .color-ab-card strong{color:#7b2cbf;}
+.color-bc-card{border-color:#e67e22;} .color-bc-card strong{color:#c75f00;}
+.panel-datos{max-width:760px;margin-left:auto;margin-right:auto;}
+.formula-title{color:#0033A0;margin-bottom:10px;}
+.ratio-display{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:1.05rem;}
+.ratio-equals{color:#0033A0;font-size:1.4rem;font-weight:bold;}
+.proportion-ok{margin-top:12px;color:#1f7a36;font-weight:bold;}
+#tab4 .explicacion{max-width:760px;margin-left:auto;margin-right:auto;}
+@media(max-width:650px){.slider-row{grid-template-columns:1fr}.slider-row span{display:none}.medidas-grid{grid-template-columns:1fr}.ratio-display{flex-direction:column;gap:5px}}
+
+/* ==========================
+   FLASHCARDS
+========================== */
+
+.flashcard-container{
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+width:100%;
+
+margin:30px auto;
+
+
+}
+
+.flashcard{
+
+width:450px;
+height:260px;
+
+perspective:1000px;
+
+cursor:pointer;
+
+}
+
+.flashcard-inner{
+
+position:relative;
+
+width:100%;
+height:100%;
+
+transition:transform .7s;
+
+transform-style:preserve-3d;
+
+}
+
+.flashcard.flipped .flashcard-inner{
+
+transform:rotateY(180deg);
+
+}
+
+.flashcard-front,
+.flashcard-back{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+backface-visibility:hidden;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+padding:25px;
+
+border-radius:12px;
+
+box-shadow:0 3px 8px rgba(0,0,0,.15);
+
+font-size:1.2rem;
+
+text-align:center;
+
+font-weight:bold;
+
+}
+
+.flashcard-front{
+
+background:#0033A0;
+color:white;
+
+}
+
+.flashcard-back{
+
+background:#F2A900;
+color:#222;
+
+transform:rotateY(180deg);
+
+}
+
+.flashcard-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.flashcard-buttons button{
+
+background:#0033A0;
+
+color:white;
+
+border:none;
+
+padding:12px 18px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.flashcard-buttons button:hover{
+
+background:#00257a;
+
+}
+
+.contador-fichas{
+
+text-align:center;
+
+font-weight:bold;
+
+font-size:1.1rem;
+
+margin-bottom:20px;
+
+}
+
+
+
+/* ==========================
+   CENTRADO DE FLASHCARDS
+========================== */
+
+#tab5 .activity-container{
+    text-align:center;
+}
+
+#tab5 .activity-container > h3,
+#tab5 .activity-container > p{
+    text-align:center;
+}
+
+#tab5 .flashcard-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    margin:30px auto;
+}
+
+#tab5 .flashcard{
+    margin:0 auto;
+    max-width:100%;
+}
+
+#tab5 .contador-fichas{
+    text-align:center;
+}
+
+#tab5 .flashcard-buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    nav button{
+        flex:1 1 100%;
+        border-bottom:1px solid #ddd;
+    }
+
+    main{
+        padding:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Cuaderno Interactivo: Teorema de Thales</h1>
+
+<p>
+Prof. Juan Carlos Granados Bermúdez<br>
+CTP de Orosi
+</p>
+
+</header>
+
+<nav>
+
+<button class="tabBtn active"
+onclick="showTab('tab1',this)">
+1. Asocie
+</button>
+
+<button class="tabBtn"
+onclick="showTab('tab2',this)">
+2. Proporciones
+</button>
+
+<button class="tabBtn"
+onclick="showTab('tab3',this)">
+3. Selección Única
+</button>
+
+<button class="tabBtn"
+onclick="showTab('tab4',this)">
+4. Animación
+</button>
+
+<button class="tabBtn"
+onclick="showTab('tab5',this)">
+5. Flashcards
+</button>
+
+</nav>
+
+<main>
+
+<!-- ===================================== -->
+<!-- PESTAÑA 1 -->
+<!-- ===================================== -->
+
+<section id="tab1" class="tab active">
+
+<div class="section-header">
+
+<h2>Asocie</h2>
+
+<p>
+Empareje segmentos correspondientes,
+conceptos geométricos y relaciones
+proporcionales del Teorema de Thales.
+</p>
+
+</div>
+
+<div class="activity-container">
+
+<h3 style="color:#0033A0;margin-bottom:15px;">
+Empareje cada segmento o concepto con su correspondiente relación.
+</h3>
+
+<p style="margin-bottom:20px;">
+Seleccione primero una tarjeta de la izquierda y luego una de la derecha.
+</p>
+
+	<!-- aquí pongo el SVG PARA LA IMAGEN -->
+
+<div class="diagram-container">
+
+<svg id="asocieSVG" width="500" height="300" viewBox="0 0 500 300"
+role="img" aria-label="Rectas paralelas cortadas por dos transversales con segmentos correspondientes interactivos">
+
+<!-- Paralelas -->
+<line x1="120" y1="60" x2="380" y2="60"
+stroke="#0033A0" stroke-width="3"/>
+
+<line x1="120" y1="140" x2="380" y2="140"
+stroke="#0033A0" stroke-width="3"/>
+
+<line x1="120" y1="220" x2="380" y2="220"
+stroke="#0033A0" stroke-width="3"/>
+
+<!-- Transversales base -->
+<line x1="170" y1="20" x2="130" y2="260"
+stroke="#777" stroke-width="3"/>
+
+<line x1="310" y1="20" x2="350" y2="260"
+stroke="#777" stroke-width="3"/>
+
+<!-- Segmentos interactivos -->
+<line id="asocieAB"
+class="asocie-segment pair-ab"
+x1="163" y1="60" x2="149" y2="140"/>
+
+<line id="asocieBC"
+class="asocie-segment pair-bc"
+x1="149" y1="140" x2="136" y2="220"/>
+
+<line id="asocieDE"
+class="asocie-segment pair-ab"
+x1="317" y1="60" x2="330" y2="140"/>
+
+<line id="asocieEF"
+class="asocie-segment pair-bc"
+x1="330" y1="140" x2="343" y2="220"/>
+
+<!-- Puntos -->
+<circle cx="163" cy="60" r="5" fill="#F2A900"/>
+<circle cx="149" cy="140" r="5" fill="#F2A900"/>
+<circle cx="136" cy="220" r="5" fill="#F2A900"/>
+
+<circle cx="317" cy="60" r="5" fill="#F2A900"/>
+<circle cx="330" cy="140" r="5" fill="#F2A900"/>
+<circle cx="343" cy="220" r="5" fill="#F2A900"/>
+
+<!-- Etiquetas de puntos -->
+<text x="146" y="50" font-size="18" font-weight="bold">A</text>
+<text x="132" y="132" font-size="18" font-weight="bold">B</text>
+<text x="118" y="212" font-size="18" font-weight="bold">C</text>
+
+<text x="324" y="50" font-size="18" font-weight="bold">D</text>
+<text x="337" y="132" font-size="18" font-weight="bold">E</text>
+<text x="350" y="212" font-size="18" font-weight="bold">F</text>
+
+<!-- Etiquetas de segmentos, también interactivas -->
+<text id="labelAB" class="asocie-label pair-ab-label"
+x="122" y="105" font-size="18" font-weight="bold">AB</text>
+
+<text id="labelBC" class="asocie-label pair-bc-label"
+x="109" y="185" font-size="18" font-weight="bold">BC</text>
+
+<text id="labelDE" class="asocie-label pair-ab-label"
+x="346" y="105" font-size="18" font-weight="bold">DE</text>
+
+<text id="labelEF" class="asocie-label pair-bc-label"
+x="359" y="185" font-size="18" font-weight="bold">EF</text>
+
+<text x="390" y="65" font-size="18">ℓ₁</text>
+<text x="390" y="145" font-size="18">ℓ₂</text>
+<text x="390" y="225" font-size="18">ℓ₃</text>
+
+</svg>
+
+<p style="
+margin-top:10px;
+text-align:center;
+font-weight:bold;
+color:#0033A0;">
+
+Observe el diagrama y luego realice los emparejamientos.
+
+</p>
+
+</div>
+
+<div id="matchGame">
+
+<div class="column">
+
+<div class="card leftCard"
+data-match="1">
+AB
+</div>
+
+<div class="card leftCard"
+data-match="2">
+BC
+</div>
+
+<div class="card leftCard"
+data-match="3">
+AC
+</div>
+
+<div class="card leftCard"
+data-match="4">
+Rectas paralelas
+</div>
+
+<div class="card leftCard"
+data-match="5">
+Segmentos correspondientes
+</div>
+
+<div class="card leftCard"
+data-match="6">
+AB / BC
+</div>
+
+</div>
+
+<div class="column">
+
+<div class="card rightCard"
+data-match="4">
+Mantienen siempre la misma distancia
+</div>
+
+<div class="card rightCard"
+data-match="1">
+DE
+</div>
+
+<div class="card rightCard"
+data-match="6">
+DE / EF
+</div>
+
+<div class="card rightCard"
+data-match="5">
+Se encuentran entre el mismo par de paralelas
+</div>
+
+<div class="card rightCard"
+data-match="3">
+DF
+</div>
+
+<div class="card rightCard"
+data-match="2">
+EF
+</div>
+
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+
+<button class="resetBtn"
+onclick="resetMatchGame()">
+
+Reiniciar actividad
+
+</button>
+
+</div>
+
+<div id="feedbackMatch"
+style="
+margin-top:20px;
+font-weight:bold;
+text-align:center;
+font-size:1.1rem;">
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PESTAÑA 2 -->
+<!-- ===================================== -->
+
+<section id="tab2" class="tab">
+
+<div class="section-header">
+
+<h2>Completar proporciones</h2>
+
+<p>
+Identifique segmentos correspondientes
+y complete relaciones proporcionales.
+</p>
+
+</div>
+
+<div class="activity-container">
+
+<h3 style="color:#0033A0;margin-bottom:15px;">
+Complete las relaciones proporcionales
+</h3>
+
+<p style="margin-bottom:20px;">
+Observe cada diagrama y complete el segmento faltante.
+</p>
+
+<!-- EJERCICIO 1 -->
+
+<div class="exercise-box">
+
+<h4>Ejercicio 1</h4>
+
+<svg width="450" height="220" viewBox="0 0 450 220">
+
+<!-- Paralelas -->
+
+<line x1="80" y1="50" x2="350" y2="50"
+stroke="#0033A0" stroke-width="3"/>
+
+<line x1="80" y1="110" x2="350" y2="110"
+stroke="#0033A0" stroke-width="3"/>
+
+<line x1="80" y1="170" x2="350" y2="170"
+stroke="#0033A0" stroke-width="3"/>
+
+<!-- Transversales -->
+
+<line x1="130" y1="20" x2="100" y2="200"
+stroke="black" stroke-width="3"/>
+
+<line x1="280" y1="20" x2="310" y2="200"
+stroke="black" stroke-width="3"/>
+
+<!-- Etiquetas -->
+
+<!-- Lado izquierdo -->
+
+<text x="145" y="42"
+font-size="18"
+font-weight="bold">A</text>
+
+<text x="135" y="102"
+font-size="18"
+font-weight="bold">B</text>
+
+<text x="125" y="162"
+font-size="18"
+font-weight="bold">C</text>
+
+<!-- Lado derecho -->
+
+<text x="305" y="42"
+font-size="18"
+font-weight="bold">D</text>
+
+<text x="315" y="102"
+font-size="18"
+font-weight="bold">E</text>
+
+<text x="325" y="162"
+font-size="18"
+font-weight="bold">F</text>
+
+</svg>
+
+<p>
+
+AB / BC = DE / ______
+
+</p>
+
+<input type="text" id="p1">
+
+<button onclick="checkP1()">
+
+Verificar
+
+</button>
+
+<span id="r1"></span>
+
+</div>
+
+<!-- EJERCICIO 2 -->
+
+<div class="exercise-box">
+
+<h4>Ejercicio 2</h4>
+
+<p>
+
+AC / DF = AB / ______
+
+</p>
+
+<input type="text" id="p2">
+
+<button onclick="checkP2()">
+
+Verificar
+
+</button>
+
+<span id="r2"></span>
+
+</div>
+
+<!-- EJERCICIO 3 -->
+
+<div class="exercise-box">
+
+<h4>Ejercicio 3</h4>
+
+<p>
+
+Segmento correspondiente de BC:
+
+</p>
+
+<input type="text" id="p3">
+
+<button onclick="checkP3()">
+
+Verificar
+
+</button>
+
+<span id="r3"></span>
+
+</div>
+
+<!-- EJERCICIO 4 -->
+
+<div class="exercise-box">
+
+<h4>Ejercicio 4</h4>
+
+<p>
+
+Si AB = 4, BC = 6 y DE = 8
+
+¿Cuánto vale EF?
+
+</p>
+
+<input type="number" id="p4">
+
+<button onclick="checkP4()">
+
+Verificar
+
+</button>
+
+<span id="r4"></span>
+
+</div>
+
+<div style="text-align:center;margin-top:30px;">
+
+<button class="resetBtn"
+onclick="resetProporciones()">
+
+Reiniciar ejercicios
+
+</button>
+
+</div>
+
+<div
+id="scoreProporciones"
+style="
+margin-top:25px;
+text-align:center;
+font-weight:bold;">
+</div>
+
+</div>
+
+
+
+<div class="placeholder">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PESTAÑA 3 -->
+<!-- ===================================== -->
+
+<section id="tab3" class="tab">
+
+<div class="section-header">
+
+<h2>Selección única</h2>
+
+<p>
+Analice situaciones relacionadas con
+segmentos correspondientes y proporciones.
+</p>
+
+</div>
+
+
+<div class="activity-container">
+
+<h3 style="color:#0033A0;margin-bottom:15px;">
+Selección única
+</h3>
+
+<p style="margin-bottom:20px;">
+Seleccione la respuesta que considere correcta. Recibirá retroalimentación inmediata.
+</p>
+
+<div id="quizContainer"></div>
+
+<div style="text-align:center;margin-top:25px;">
+
+<button class="resetBtn"
+onclick="mostrarPuntaje()">
+
+Ver puntaje
+
+</button>
+
+<button class="resetBtn"
+onclick="reiniciarQuiz()"
+style="margin-left:10px;background:#666;">
+
+Reiniciar quiz
+
+</button>
+
+</div>
+
+<div id="resultadoFinal"
+style="
+margin-top:20px;
+font-size:1.2rem;
+font-weight:bold;
+text-align:center;">
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PESTAÑA 4 -->
+<!-- ===================================== -->
+<section id="tab4" class="tab">
+<div class="section-header">
+<h2>Animación interactiva</h2>
+<p>Explore cómo cambian las longitudes de los segmentos cuando varía la inclinación de una transversal, mientras se conserva la proporcionalidad.</p>
+</div>
+<div class="activity-container thales-interactive">
+<h3 style="color:#0033A0;margin-bottom:10px;text-align:center;">Explorando el Teorema de Thales</h3>
+<p style="margin-bottom:20px;text-align:center;">Mueva el deslizador. Observe las medidas, los colores de los segmentos correspondientes y compruebe que las razones permanecen equivalentes.</p>
+<div class="thales-legend">
+<span class="legend-item"><span class="legend-line color-ab"></span> AB ↔ DE</span>
+<span class="legend-item"><span class="legend-line color-bc"></span> BC ↔ EF</span>
+</div>
+<div class="animacion-container">
+<svg id="thalesSVG" width="760" height="430" viewBox="0 0 760 430" role="img" aria-label="Tres rectas paralelas cortadas por una transversal fija y otra transversal móvil">
+<line x1="85" y1="80" x2="675" y2="80" class="parallel-line"/>
+<line x1="85" y1="170" x2="675" y2="170" class="parallel-line"/>
+<line x1="85" y1="305" x2="675" y2="305" class="parallel-line"/>
+<line x1="235" y1="35" x2="160" y2="350" class="transversal-base"/>
+<line id="segAB" class="segment-ab"/>
+<line id="segBC" class="segment-bc"/>
+<line id="movilBase" class="transversal-mobile"/>
+<line id="segDE" class="segment-ab"/>
+<line id="segEF" class="segment-bc"/>
+<g id="puntosThales"></g>
+<g id="etiquetasThales"></g>
+<g id="medidasThales"></g>
+<text x="688" y="86" class="parallel-label">ℓ₁</text>
+<text x="688" y="176" class="parallel-label">ℓ₂</text>
+<text x="688" y="311" class="parallel-label">ℓ₃</text>
+</svg>
+</div>
+<div class="slider-panel">
+<label for="transversalSlider"><strong>Incline la transversal móvil</strong></label>
+<div class="slider-row">
+<span>← más inclinada</span>
+<input type="range" id="transversalSlider" min="330" max="570" value="450" step="1">
+<span>más inclinada →</span>
+</div>
+<p class="slider-help">El extremo inferior permanece fijo y el superior se desplaza.</p>
+</div>
+<div class="medidas-grid">
+<div class="medida-card color-ab-card"><span class="medida-label">Primer par correspondiente</span><strong id="medidaAB">AB = 4.00</strong><strong id="medidaDE">DE = 8.00</strong></div>
+<div class="medida-card color-bc-card"><span class="medida-label">Segundo par correspondiente</span><strong id="medidaBC">BC = 6.00</strong><strong id="medidaEF">EF = 12.00</strong></div>
+</div>
+<div class="panel-datos">
+<p class="formula-title">Comprobación de la proporcionalidad</p>
+<div class="ratio-display"><span id="razonIzquierda">AB / BC = 4.00 / 6.00 = 0.667</span><span class="ratio-equals">=</span><span id="razonDerecha">DE / EF = 8.00 / 12.00 = 0.667</span></div>
+<p id="mensajeProporcionalidad" class="proportion-ok" aria-live="polite">✓ La proporcionalidad se mantiene.</p>
+</div>
+<div class="explicacion"><strong>¿Qué está ocurriendo?</strong><br>Al modificar la inclinación de la transversal móvil cambian las longitudes <strong>DE</strong> y <strong>EF</strong>. Sin embargo, como las tres rectas horizontales continúan siendo paralelas, ambos segmentos cambian con el mismo factor. Por eso la razón <strong>DE/EF</strong> permanece igual a <strong>AB/BC</strong>.</div>
+<div style="text-align:center;margin-top:20px;"><button class="resetBtn" type="button" id="reiniciarAnimacionBtn">Reiniciar posición</button></div>
+</div>
+</section>
+
+<!-- ===================================== -->
+<!-- PESTAÑA 5 -->
+<!-- ===================================== -->
+
+<section id="tab5" class="tab">
+
+<div class="section-header">
+
+<h2>Flashcards</h2>
+
+<p>
+Repase conceptos fundamentales
+del Teorema de Thales.
+</p>
+
+</div>
+
+<div class="activity-container">
+
+<h3 style="color:#0033A0;margin-bottom:15px;">
+Flashcards: Teorema de Thales
+</h3>
+
+<p style="margin-bottom:20px;">
+Haga clic sobre la ficha para verla por detrás.
+</p>
+
+<div class="flashcard-container">
+
+<div class="flashcard" onclick="voltearFicha()">
+
+<div class="flashcard-inner" id="flashcardInner">
+
+<div class="flashcard-front"
+id="frontCard">
+
+Pregunta
+
+</div>
+
+<div class="flashcard-back"
+id="backCard">
+
+Respuesta
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="contador-fichas"
+id="contadorFichas">
+
+1 de 12
+
+</div>
+
+<div class="flashcard-buttons">
+
+<button onclick="anteriorFicha()">
+
+← Anterior
+
+</button>
+
+<button onclick="siguienteFicha()">
+
+Siguiente →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="progress-wrapper">
+
+<div
+id="progressBar"
+class="progress-bar">
+</div>
+
+</div>
+
+<div
+id="progressText"
+class="progress-text">
+1 de 5 pestañas visitadas
+</div>
+
+</footer>
+
+<script>
+
+/* ==================================
+   CONTROL DE PESTAÑAS
+================================== */
+
+const visitedTabs = new Set();
+
+visitedTabs.add("tab1");
+
+function showTab(tabId,button){
+
+    document
+    .querySelectorAll(".tab")
+    .forEach(tab=>{
+        tab.classList.remove("active");
+    });
+
+    document
+    .querySelectorAll(".tabBtn")
+    .forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    document
+    .getElementById(tabId)
+    .classList.add("active");
+
+    button.classList.add("active");
+
+    visitedTabs.add(tabId);
+
+    updateProgress();
+}
+
+/* ==================================
+   BARRA DE PROGRESO
+================================== */
+
+function updateProgress(){
+
+    const totalTabs = 5;
+
+    const visited = visitedTabs.size;
+
+    const percentage =
+    (visited / totalTabs) * 100;
+
+    document
+    .getElementById("progressBar")
+    .style.width = percentage + "%";
+
+    document
+    .getElementById("progressText")
+    .innerHTML =
+    visited +
+    " de " +
+    totalTabs +
+    " pestañas visitadas";
+}
+
+/* ==================================
+   ESPACIO PARA FUTURAS FUNCIONES
+================================== */
+
+/* ==================================
+   ACTIVIDAD ASOCIE
+================================== */
+
+let selectedLeft = null;
+let selectedRight = null;
+let correctPairs = 0;
+
+const leftCards = () =>
+document.querySelectorAll(".leftCard");
+
+const rightCards = () =>
+document.querySelectorAll(".rightCard");
+
+function activateMatchGame(){
+
+leftCards().forEach(card=>{
+
+card.addEventListener("click",()=>{
+
+if(card.classList.contains("correct")) return;
+
+leftCards().forEach(c=>
+c.classList.remove("selected"));
+
+selectedLeft = card;
+
+card.classList.add("selected");
+
+checkPair();
+
+});
+
+});
+
+rightCards().forEach(card=>{
+
+card.addEventListener("click",()=>{
+
+if(card.classList.contains("correct")) return;
+
+rightCards().forEach(c=>
+c.classList.remove("selected"));
+
+selectedRight = card;
+
+card.classList.add("selected");
+
+checkPair();
+
+});
+
+});
+
+}
+
+function checkPair(){
+
+if(!selectedLeft || !selectedRight)
+return;
+
+const leftValue =
+selectedLeft.dataset.match;
+
+const rightValue =
+selectedRight.dataset.match;
+
+if(leftValue === rightValue){
+
+selectedLeft.classList.add("correct");
+selectedRight.classList.add("correct");
+
+selectedLeft.classList.remove("selected");
+selectedRight.classList.remove("selected");
+
+selectedLeft = null;
+selectedRight = null;
+
+correctPairs++;
+
+document.getElementById(
+"feedbackMatch"
+).innerHTML =
+"✅ ¡Muy bien!";
+
+if(correctPairs === 6){
+
+document.getElementById(
+"feedbackMatch"
+).innerHTML =
+"🏆 ¡Excelente! Completaste todos los emparejamientos.";
+
+}
+
+}else{
+
+selectedLeft.classList.add("wrong");
+selectedRight.classList.add("wrong");
+
+document.getElementById(
+"feedbackMatch"
+).innerHTML =
+"❌ Observa si los segmentos están entre el mismo par de paralelas.";
+
+setTimeout(()=>{
+
+selectedLeft.classList.remove(
+"wrong",
+"selected"
+);
+
+selectedRight.classList.remove(
+"wrong",
+"selected"
+);
+
+selectedLeft = null;
+selectedRight = null;
+
+},1000);
+
+}
+
+}
+
+function resetMatchGame(){
+
+selectedLeft = null;
+selectedRight = null;
+correctPairs = 0;
+
+document
+.querySelectorAll(".card")
+.forEach(card=>{
+
+card.classList.remove(
+"selected",
+"correct",
+"wrong"
+);
+
+});
+
+document.getElementById(
+"feedbackMatch"
+).innerHTML = "";
+
+}
+
+
+function limpiarResaltadoAsocie(){
+    ["asocieAB","asocieDE"].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.classList.remove("pair-active-ab");
+    });
+
+    ["asocieBC","asocieEF"].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.classList.remove("pair-active-bc");
+    });
+
+    ["labelAB","labelDE"].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.classList.remove("label-active-ab");
+    });
+
+    ["labelBC","labelEF"].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.classList.remove("label-active-bc");
+    });
+}
+
+function resaltarParAsocie(par){
+    limpiarResaltadoAsocie();
+
+    if(par==="AB-DE"){
+        ["asocieAB","asocieDE"].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el) el.classList.add("pair-active-ab");
+        });
+
+        ["labelAB","labelDE"].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el) el.classList.add("label-active-ab");
+        });
+    }
+
+    if(par==="BC-EF"){
+        ["asocieBC","asocieEF"].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el) el.classList.add("pair-active-bc");
+        });
+
+        ["labelBC","labelEF"].forEach(id=>{
+            const el=document.getElementById(id);
+            if(el) el.classList.add("label-active-bc");
+        });
+    }
+}
+
+function activarFiguraAsocie(){
+
+    const pares = [
+        {
+            par:"AB-DE",
+            ids:["asocieAB","asocieDE","labelAB","labelDE"]
+        },
+        {
+            par:"BC-EF",
+            ids:["asocieBC","asocieEF","labelBC","labelEF"]
+        }
+    ];
+
+    pares.forEach(grupo=>{
+        grupo.ids.forEach(id=>{
+            const el=document.getElementById(id);
+            if(!el) return;
+
+            el.addEventListener("mouseenter",()=>{
+                resaltarParAsocie(grupo.par);
+            });
+
+            el.addEventListener("mouseleave",()=>{
+                limpiarResaltadoAsocie();
+            });
+
+            el.addEventListener("click",(e)=>{
+                e.stopPropagation();
+                resaltarParAsocie(grupo.par);
+            });
+
+            el.addEventListener("touchstart",(e)=>{
+                e.preventDefault();
+                resaltarParAsocie(grupo.par);
+            },{passive:false});
+        });
+    });
+
+    const svg=document.getElementById("asocieSVG");
+
+    if(svg){
+        svg.addEventListener("click",(e)=>{
+            if(e.target===svg){
+                limpiarResaltadoAsocie();
+            }
+        });
+    }
+}
+
+
+/* ==================================
+   PROPORCIONES
+================================== */
+
+let scoreP = 0;
+
+function checkP1(){
+
+let r =
+document.getElementById("p1")
+.value
+.trim()
+.toUpperCase();
+
+if(r==="EF"){
+
+document.getElementById("r1")
+.innerHTML="✅ Correcto";
+
+}else{
+
+document.getElementById("r1")
+.innerHTML=
+"❌ Observa qué segmento está entre las mismas paralelas.";
+
+}
+
+}
+
+function checkP2(){
+
+let r =
+document.getElementById("p2")
+.value
+.trim()
+.toUpperCase();
+
+if(r==="DE"){
+
+document.getElementById("r2")
+.innerHTML="✅ Correcto";
+
+}else{
+
+document.getElementById("r2")
+.innerHTML=
+"❌ Observa los segmentos totales correspondientes.";
+
+}
+
+}
+
+function checkP3(){
+
+let r =
+document.getElementById("p3")
+.value
+.trim()
+.toUpperCase();
+
+if(r==="EF"){
+
+document.getElementById("r3")
+.innerHTML="✅ Correcto";
+
+}else{
+
+document.getElementById("r3")
+.innerHTML=
+"❌ Revisa el diagrama.";
+
+}
+
+}
+
+function checkP4(){
+
+let r =
+Number(
+document.getElementById("p4").value
+);
+
+if(r===12){
+
+document.getElementById("r4")
+.innerHTML=
+"✅ Correcto. Aplicaste la proporción.";
+
+}else{
+
+document.getElementById("r4")
+.innerHTML=
+"❌ Usa AB/BC = DE/EF.";
+
+}
+
+}
+
+function resetProporciones(){
+
+document.getElementById("p1").value="";
+document.getElementById("p2").value="";
+document.getElementById("p3").value="";
+document.getElementById("p4").value="";
+
+document.getElementById("r1").innerHTML="";
+document.getElementById("r2").innerHTML="";
+document.getElementById("r3").innerHTML="";
+document.getElementById("r4").innerHTML="";
+
+}
+
+
+
+
+
+const figuraBasica = `
+<svg width="350" height="180" viewBox="0 0 350 180"
+     aria-label="Tres rectas paralelas cortadas por dos transversales">
+    <line x1="80" y1="40" x2="270" y2="40" stroke="#0033A0" stroke-width="3"/>
+    <line x1="80" y1="90" x2="270" y2="90" stroke="#0033A0" stroke-width="3"/>
+    <line x1="80" y1="140" x2="270" y2="140" stroke="#0033A0" stroke-width="3"/>
+
+    <line x1="120" y1="20" x2="100" y2="160" stroke="black" stroke-width="3"/>
+    <line x1="220" y1="20" x2="240" y2="160" stroke="black" stroke-width="3"/>
+
+    <circle cx="114" cy="40" r="4" fill="#F2A900"/>
+    <circle cx="107" cy="90" r="4" fill="#F2A900"/>
+    <circle cx="100" cy="140" r="4" fill="#F2A900"/>
+
+    <circle cx="223" cy="40" r="4" fill="#F2A900"/>
+    <circle cx="230" cy="90" r="4" fill="#F2A900"/>
+    <circle cx="237" cy="140" r="4" fill="#F2A900"/>
+
+    <text x="127" y="35" font-size="18" font-weight="bold">A</text>
+    <text x="120" y="85" font-size="18" font-weight="bold">B</text>
+    <text x="113" y="135" font-size="18" font-weight="bold">C</text>
+
+    <text x="229" y="35" font-size="18" font-weight="bold">D</text>
+    <text x="236" y="85" font-size="18" font-weight="bold">E</text>
+    <text x="243" y="135" font-size="18" font-weight="bold">F</text>
+</svg>
+`;
+
+/* ==================================
+   SELECCIÓN ÚNICA
+================================== */
+
+
+const figuraNumerica = `
+
+<svg width="400" height="220"
+viewBox="0 0 400 220">
+
+<!-- Paralelas -->
+
+<line x1="80" y1="50"
+x2="320" y2="50"
+stroke="#0033A0"
+stroke-width="3"/>
+
+<line x1="80" y1="110"
+x2="320" y2="110"
+stroke="#0033A0"
+stroke-width="3"/>
+
+<line x1="80" y1="170"
+x2="320" y2="170"
+stroke="#0033A0"
+stroke-width="3"/>
+
+<!-- Transversal izquierda -->
+
+<line x1="140" y1="20"
+x2="110" y2="200"
+stroke="black"
+stroke-width="3"/>
+
+<!-- Transversal derecha -->
+
+<line x1="250" y1="20"
+x2="280" y2="200"
+stroke="black"
+stroke-width="3"/>
+
+<!-- Puntos -->
+
+<circle cx="135" cy="50" r="4" fill="orange"/>
+<circle cx="125" cy="110" r="4" fill="orange"/>
+<circle cx="115" cy="170" r="4" fill="orange"/>
+
+<circle cx="255" cy="50" r="4" fill="orange"/>
+<circle cx="265" cy="110" r="4" fill="orange"/>
+<circle cx="275" cy="170" r="4" fill="orange"/>
+
+<!-- Letras -->
+
+<text x="150" y="45"
+font-size="18"
+font-weight="bold">A</text>
+
+<text x="140" y="105"
+font-size="18"
+font-weight="bold">B</text>
+
+<text x="130" y="165"
+font-size="18"
+font-weight="bold">C</text>
+
+<text x="270" y="45"
+font-size="18"
+font-weight="bold">D</text>
+
+<text x="280" y="105"
+font-size="18"
+font-weight="bold">E</text>
+
+<text x="290" y="165"
+font-size="18"
+font-weight="bold">F</text>
+
+<!-- Medidas -->
+
+<text x="100" y="82"
+font-size="18"
+fill="#0033A0"
+font-weight="bold">36</text>
+
+<text x="90" y="142"
+font-size="18"
+fill="#0033A0"
+font-weight="bold">18</text>
+
+<text x="230" y="82"
+font-size="18"
+fill="#0033A0"
+font-weight="bold">24</text>
+
+<text x="240" y="142"
+font-size="18"
+fill="#d9534f"
+font-weight="bold">x</text>
+
+</svg>
+
+`;
+
+
+
+const preguntas = [
+
+{
+pregunta:
+"¿Cuál es el segmento correspondiente a AB?",
+
+figura: figuraBasica,
+
+opciones:
+["BC","DE","EF","DF"],
+
+correcta:1,
+
+feedback:
+"AB y DE se encuentran entre el mismo par de rectas paralelas."
+},
+
+{
+pregunta:
+"¿Cuál es el segmento correspondiente a BC?",
+
+figura: figuraBasica,
+
+opciones:
+["AC","EF","DE","DF"],
+
+correcta:1,
+
+feedback:
+"BC y EF ocupan posiciones equivalentes."
+},
+
+{
+pregunta:
+"¿Qué condición debe cumplirse para aplicar el Teorema de Thales?",
+
+opciones:
+[
+"Las rectas deben ser paralelas",
+"Los segmentos deben ser iguales",
+"Debe existir un triángulo equilátero",
+"Las rectas deben ser perpendiculares"
+],
+
+correcta:0,
+
+feedback:
+"El teorema requiere rectas paralelas cortadas por transversales."
+},
+
+{
+pregunta:
+"¿Cuál proporción está correctamente planteada?",
+
+figura: figuraBasica,
+
+opciones:
+[
+"AB/BC = DE/EF",
+"AB/EF = DE/BC",
+"AB/AC = DE/EF",
+"AB/DF = DE/BC"
+],
+
+correcta:0,
+
+feedback:
+"Los segmentos correspondientes deben ocupar la misma posición."
+},
+
+{
+pregunta:
+"Si AB = 36, BC = 18 y DE = 24, ¿cuánto vale EF?",
+
+figura: figuraNumerica,
+
+opciones:
+["10","12","14","16"],
+
+correcta:1,
+
+feedback:
+"Aplicando AB/BC = DE/EF se obtiene EF = 12."
+},
+
+{
+pregunta:
+"¿Qué significa que dos segmentos sean correspondientes?",
+
+opciones:
+[
+"Tienen la misma longitud",
+"Están en líneas paralelas",
+"Se ubican entre el mismo par de paralelas",
+"Forman un ángulo recto"
+],
+
+correcta:2,
+
+feedback:
+"Ésta es la idea fundamental para construir proporciones."
+},
+
+{
+pregunta:
+"Si AC corresponde a DF, entonces AB corresponde a:",
+
+figura: figuraBasica,
+
+opciones:
+[
+"EF",
+"BC",
+"DE",
+"AF"
+],
+
+correcta:2,
+
+feedback:
+"AB y DE representan la misma posición relativa."
+},
+
+{
+pregunta:
+"¿Cuál es el primer paso para resolver un ejercicio de Thales?",
+
+opciones:
+[
+"Resolver una ecuación",
+"Identificar las rectas paralelas",
+"Multiplicar cruzado",
+"Calcular un área"
+],
+
+correcta:1,
+
+feedback:
+"Antes de escribir una proporción debemos identificar la configuración."
+},
+
+{
+pregunta:
+"El Teorema de Thales permite relacionar principalmente:",
+
+opciones:
+[
+"Ángulos",
+"Áreas",
+"Segmentos proporcionales",
+"Volúmenes"
+],
+
+correcta:2,
+
+feedback:
+"El núcleo del teorema es la proporcionalidad."
+},
+
+{
+pregunta:
+"Si AB/BC = DE/EF y AB aumenta proporcionalmente, entonces:",
+
+opciones:
+[
+"La proporción deja de cumplirse",
+"EF también cambia proporcionalmente",
+"Las paralelas desaparecen",
+"No ocurre nada"
+],
+
+correcta:1,
+
+feedback:
+"Las razones equivalentes mantienen la proporcionalidad."
+}
+
+];
+
+let puntajeQuiz = 0;
+let respondidas = new Set();
+
+function cargarQuiz(){
+
+const contenedor = document.getElementById("quizContainer");
+
+if(!contenedor) return;
+
+contenedor.innerHTML = "";
+
+preguntas.forEach((p,index)=>{
+
+let html = `
+<div class="question-box" id="q${index}">
+
+<h4>${index+1}. ${p.pregunta}</h4>
+
+${p.figura ?
+`
+<div class="quiz-figure">
+${p.figura}
+</div>
+`
+: ''}
+
+`;
+
+p.opciones.forEach((op,i)=>{
+
+html += `
+<button
+type="button"
+class="option"
+onclick="responder(${index},${i},this)">
+${op}
+</button>
+`;
+
+});
+
+html += `
+<div class="feedback" id="f${index}"></div>
+</div>
+`;
+
+contenedor.insertAdjacentHTML("beforeend", html);
+
+});
+
+}
+
+function responder(indice,opcion,boton){
+
+if(respondidas.has(indice))
+return;
+
+const pregunta = preguntas[indice];
+const feedback = document.getElementById("f"+indice);
+const contenedor = document.getElementById("q"+indice);
+const botones = contenedor.querySelectorAll(".option");
+
+if(opcion === pregunta.correcta){
+
+boton.classList.add("correct");
+
+feedback.innerHTML =
+"✅ Correcto. " + pregunta.feedback;
+
+puntajeQuiz++;
+
+}else{
+
+boton.classList.add("incorrect");
+
+if(botones[pregunta.correcta]){
+    botones[pregunta.correcta].classList.add("correct");
+}
+
+feedback.innerHTML =
+"❌ Respuesta incorrecta. " + pregunta.feedback;
+
+}
+
+respondidas.add(indice);
+
+botones.forEach(btn=>{
+    btn.disabled = true;
+});
+
+}
+
+function mostrarPuntaje(){
+
+const total = preguntas.length;
+const respondidasCount = respondidas.size;
+
+let mensaje =
+"🏆 Puntaje obtenido: " +
+puntajeQuiz +
+" / " +
+total;
+
+if(respondidasCount < total){
+    mensaje +=
+    "<br><span style='font-size:.95rem;color:#555;'>Has respondido " +
+    respondidasCount +
+    " de " +
+    total +
+    " preguntas.</span>";
+}
+
+document.getElementById("resultadoFinal").innerHTML = mensaje;
+
+}
+
+function reiniciarQuiz(){
+
+puntajeQuiz = 0;
+respondidas.clear();
+
+document.getElementById("resultadoFinal").innerHTML = "";
+
+cargarQuiz();
+
+}
+
+
+/* ==================================
+   ANIMACIÓN THALES
+================================== */
+const thalesConfig={y1:80,y2:170,y3:305,topY:35,bottomY:350,fixedTopX:235,fixedBottomX:160,mobileBottomX:500,mobileStartTopX:450,baseAB:4};
+function interpolarX(xTop,yTop,xBottom,yBottom,y){return xTop+(xBottom-xTop)*((y-yTop)/(yBottom-yTop));}
+function distancia(x1,y1,x2,y2){return Math.hypot(x2-x1,y2-y1);}
+function puntoEnTransversal(xTop,xBottom,y){return {x:interpolarX(xTop,thalesConfig.topY,xBottom,thalesConfig.bottomY,y),y:y};}
+function crearSVG(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+function setLinea(id,p1,p2){const line=document.getElementById(id);if(!line)return;line.setAttribute('x1',p1.x);line.setAttribute('y1',p1.y);line.setAttribute('x2',p2.x);line.setAttribute('y2',p2.y);}
+function calcularGeometria(topXMovil){const A=puntoEnTransversal(thalesConfig.fixedTopX,thalesConfig.fixedBottomX,thalesConfig.y1);const B=puntoEnTransversal(thalesConfig.fixedTopX,thalesConfig.fixedBottomX,thalesConfig.y2);const C=puntoEnTransversal(thalesConfig.fixedTopX,thalesConfig.fixedBottomX,thalesConfig.y3);const D=puntoEnTransversal(topXMovil,thalesConfig.mobileBottomX,thalesConfig.y1);const E=puntoEnTransversal(topXMovil,thalesConfig.mobileBottomX,thalesConfig.y2);const F=puntoEnTransversal(topXMovil,thalesConfig.mobileBottomX,thalesConfig.y3);return {A,B,C,D,E,F};}
+function dibujarPuntosYEtiquetas(g){const pg=document.getElementById('puntosThales'),eg=document.getElementById('etiquetasThales'),mg=document.getElementById('medidasThales');pg.innerHTML='';eg.innerHTML='';mg.innerHTML='';['A','B','C','D','E','F'].forEach(n=>{const p=g[n];pg.appendChild(crearSVG('circle',{cx:p.x,cy:p.y,r:5,class:'point-thales'}));const t=crearSVG('text',{x:p.x+14,y:p.y-10,class:'point-label'});t.textContent=n;eg.appendChild(t);});return mg;}
+function agregarMedida(grupo,p1,p2,texto,clase,lado){const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,dx=p2.x-p1.x,dy=p2.y-p1.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,offset=lado*24;const t=crearSVG('text',{x:mx+nx*offset,y:my+ny*offset,class:'measure-label '+clase,'text-anchor':'middle'});t.textContent=texto;grupo.appendChild(t);}
+function actualizarAnimacionThales(){const slider=document.getElementById('transversalSlider');if(!slider)return;const topX=Number(slider.value),g=calcularGeometria(topX);setLinea('segAB',g.A,g.B);setLinea('segBC',g.B,g.C);setLinea('segDE',g.D,g.E);setLinea('segEF',g.E,g.F);const mb=document.getElementById('movilBase');mb.setAttribute('x1',topX);mb.setAttribute('y1',thalesConfig.topY);mb.setAttribute('x2',thalesConfig.mobileBottomX);mb.setAttribute('y2',thalesConfig.bottomY);const pixAB=distancia(g.A.x,g.A.y,g.B.x,g.B.y),pixBC=distancia(g.B.x,g.B.y,g.C.x,g.C.y),pixDE=distancia(g.D.x,g.D.y,g.E.x,g.E.y),pixEF=distancia(g.E.x,g.E.y,g.F.x,g.F.y);const escala=thalesConfig.baseAB/pixAB;const AB=pixAB*escala,BC=pixBC*escala,DE=pixDE*escala,EF=pixEF*escala;document.getElementById('medidaAB').textContent='AB = '+AB.toFixed(2);document.getElementById('medidaBC').textContent='BC = '+BC.toFixed(2);document.getElementById('medidaDE').textContent='DE = '+DE.toFixed(2);document.getElementById('medidaEF').textContent='EF = '+EF.toFixed(2);const r1=AB/BC,r2=DE/EF;document.getElementById('razonIzquierda').textContent=`AB / BC = ${AB.toFixed(2)} / ${BC.toFixed(2)} = ${r1.toFixed(3)}`;document.getElementById('razonDerecha').textContent=`DE / EF = ${DE.toFixed(2)} / ${EF.toFixed(2)} = ${r2.toFixed(3)}`;const mg=dibujarPuntosYEtiquetas(g);agregarMedida(mg,g.A,g.B,AB.toFixed(2),'measure-ab',-1);agregarMedida(mg,g.B,g.C,BC.toFixed(2),'measure-bc',-1);agregarMedida(mg,g.D,g.E,DE.toFixed(2),'measure-ab',1);agregarMedida(mg,g.E,g.F,EF.toFixed(2),'measure-bc',1);document.getElementById('mensajeProporcionalidad').textContent=Math.abs(r1-r2)<0.001?'✓ La proporcionalidad se mantiene.':'Revise la configuración geométrica.';}
+function reiniciarAnimacion(){const slider=document.getElementById('transversalSlider');if(!slider)return;slider.value=thalesConfig.mobileStartTopX;actualizarAnimacionThales();}
+function iniciarAnimacionThales(){const slider=document.getElementById('transversalSlider'),reset=document.getElementById('reiniciarAnimacionBtn');if(!slider)return;slider.addEventListener('input',actualizarAnimacionThales);if(reset)reset.addEventListener('click',reiniciarAnimacion);actualizarAnimacionThales();}
+
+/* ==================================
+   FLASHCARDS
+================================== */
+function siguienteFicha(){
+    // Función reservada para la pestaña 5.
+}
+
+function anteriorFicha(){
+    // Función reservada para la pestaña 5.
+}
+
+
+/* ==================================
+   FLASHCARDS
+================================== */
+
+const fichas = [
+
+<!-- Ficha 1 -->
+
+
+{
+frente:
+"¿Qué establece el Teorema de Thales?",
+
+reverso:
+"Si varias rectas paralelas cortan dos transversales, los segmentos correspondientes son proporcionales."
+},
+
+<!-- Ficha 2 -->
+
+{
+frente:
+"¿Qué son segmentos correspondientes?",
+
+reverso:
+"Son segmentos ubicados entre el mismo par de rectas paralelas."
+},
+
+
+<!-- Ficha 3 -->
+
+
+{
+frente:
+"Primer paso para resolver un ejercicio de Thales",
+
+reverso:
+"Identificar las rectas paralelas."
+},
+
+<!-- Ficha 4 -->
+
+{
+frente:
+"Después de identificar las líneas paralelas, ¿Cual sería el siguiente paso?",
+
+reverso:
+"Identificar los segmentos correspondientes."
+},
+
+<!-- Ficha 5 -->
+
+{
+frente:`
+<div>
+
+<p><strong>Resuelva la proporción:</strong></p>
+
+<p style="font-size:1.8rem;">
+5/7 = 6/x
+</p>
+
+<p>
+¿Cuál es el valor de x?
+</p>
+
+</div>
+
+`,
+
+reverso:`
+
+<div>
+
+<p><strong>Paso 1</strong></p>
+
+<p>
+x = (7 × 6) / 5
+</p>
+
+<p><strong>Paso 2</strong></p>
+
+<p>
+x = 42 / 5
+</p>
+
+<p><strong>Paso 3</strong></p>
+
+<p>
+x = 8.4
+</p>
+
+<p style="color:#0033A0;font-weight:bold;">
+✅ x = 8.4
+</p>
+
+</div>
+
+`
+
+},
+
+<!-- Ficha 6 -->
+
+{
+frente:
+"¿Cual es un error frecuente al resolver utilizando el Teorema de Thales?",
+
+reverso:
+"Relacionar segmentos que no ocupan la misma posición."
+},
+
+
+<!-- Ficha 7 -->
+
+{
+frente:`
+<div>
+
+<p><strong>Resuelva la proporción:</strong></p>
+
+<p style="font-size:1.8rem;">
+3/4 = 9/x
+</p>
+
+<p>
+¿Cuál es el valor de x?
+</p>
+
+</div>
+
+`,
+
+reverso:`
+<div>
+
+<p>
+x = (4 × 9) / 3
+</p>
+
+<p>
+x = 36 / 3
+</p>
+
+<p>
+x = 12
+</p>
+
+<p style="color:#0033A0;font-weight:bold;">
+✅ x = 12
+</p>
+
+</div>
+
+
+`},
+
+<!-- Ficha 8 -->
+
+{
+frente:`
+<div>
+
+<p><strong>Resuelva la proporción:</strong></p>
+
+<p style="font-size:1.8rem;">
+12/x = 8/10
+</p>
+
+<p>
+¿Cuál es el valor de x?
+</p>
+
+</div>
+
+`,
+
+reverso:`
+<div>
+
+<p>
+x = (12 × 10) / 8
+</p>
+
+<p>
+x = 120 / 8
+</p>
+
+<p>
+x = 15
+</p>
+
+<p style="color:#0033A0;font-weight:bold;">
+✅ x = 15
+</p>
+
+</div>
+
+
+`},
+
+
+
+
+
+<!-- Ficha 9 -->
+{
+frente:`
+<div>
+
+<p><strong>Resuelva la proporción:</strong></p>
+
+<p style="font-size:1.8rem;">
+6/9 = 14/x
+</p>
+
+<p>
+¿Cuál es el valor de x?
+</p>
+
+</div>
+
+
+`,
+
+reverso:`
+<div>
+
+<p>
+x = (9 × 14) / 6
+</p>
+
+<p>
+x = 126 / 6
+</p>
+
+<p>
+x = 21
+</p>
+
+<p style="color:#0033A0;font-weight:bold;">
+✅ x = 21
+</p>
+
+</div>
+
+
+`},
+
+<!-- Ficha 10 -->
+{
+frente:
+"¿Qué ocurre si cambia de posición una recta transversal?",
+
+reverso:
+"Las longitudes de los segmentos cambian, pero las proporciones siguen siendo equivalentes."
+},
+
+
+<!-- Ficha 11 -->
+{
+frente:
+"¿En qué tipo de figuras se aplica frecuentemente Thales?",
+
+reverso:
+"Triángulos y sistemas de rectas paralelas."
+},
+
+
+<!-- Ficha 12 -->
+{
+frente:
+"Idea clave para recordar",
+
+reverso:
+"Identificar bien los segmentos correspondientes antes de escribir cualquier proporción."
+}
+
+];
+
+let fichaActual = 0;
+
+function cargarFicha(){
+
+document.getElementById(
+"frontCard"
+).innerHTML =
+fichas[fichaActual].frente;
+
+document.getElementById(
+"backCard"
+).innerHTML =
+fichas[fichaActual].reverso;
+
+document.getElementById(
+"contadorFichas"
+).innerHTML =
+
+(fichaActual + 1)
+
++
+
+" de "
+
++
+
+fichas.length;
+
+}
+
+function voltearFicha(){
+
+document
+.querySelector(".flashcard")
+.classList.toggle("flipped");
+
+}
+
+function siguienteFicha(){
+
+if(fichaActual <
+fichas.length - 1){
+
+fichaActual++;
+
+}
+
+document
+.querySelector(".flashcard")
+.classList.remove("flipped");
+
+cargarFicha();
+
+}
+
+function anteriorFicha(){
+
+if(fichaActual > 0){
+
+fichaActual--;
+
+}
+
+document
+.querySelector(".flashcard")
+.classList.remove("flipped");
+
+cargarFicha();
+
+}
+
+
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+    activateMatchGame();
+
+    activarFiguraAsocie();
+
+    cargarQuiz();
+
+    cargarFicha();
+
+    iniciarAnimacionThales();
+
+    updateProgress();
+
+});
+</script>
+
+</body>
+</html>
