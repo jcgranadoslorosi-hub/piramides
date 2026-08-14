@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Las pirámides y sus secciones planas | CTP de Orosi</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#183153; --muted:#64748b;
+  --primary:#2457c5; --primary2:#4f7df3; --accent:#f5b942; --ok:#198754; --bad:#c0392b;
+  --line:#dbe4f0; --shadow:0 12px 30px rgba(25,49,83,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#edf3ff 0,#f8fbff 260px,#f4f7fb 100%);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+.app{max-width:1200px;margin:auto;min-height:100vh;padding:16px}
+.hero{background:linear-gradient(135deg,#143b86,#2d66df);color:white;border-radius:24px;padding:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05}
+.hero p{margin:4px 0;color:#e7efff}.school{font-weight:800;letter-spacing:.03em}.prof{font-size:.96rem}
+.badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:12px 14px;border-radius:16px;text-align:center;min-width:150px}
+.badge strong{display:block;font-size:1.6rem}
+.progress-wrap{margin-top:14px;background:#dfe8f7;border-radius:999px;height:12px;overflow:hidden}.progress{height:100%;width:11.1%;background:linear-gradient(90deg,var(--accent),#ffd875);transition:.3s}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 2px 16px;color:var(--muted);font-size:.92rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:14px 0}.tab-btn{border:0;background:#e7edf7;color:#35506f;padding:10px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;font-weight:700}.tab-btn.active{background:var(--primary);color:white}.tab-btn.done::after{content:' ✓';}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}.card h2,.card h3{margin-top:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.muted{color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--primary);color:#fff}.btn.secondary{background:#e8eef8;color:#24476d}.btn.accent{background:var(--accent);color:#4a3600}.btn.ok{background:var(--ok)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.options{display:grid;gap:9px}.option{border:1px solid var(--line);border-radius:12px;padding:11px;background:#f9fbff;cursor:pointer}.option:hover{border-color:#99b6ef;background:#f2f6ff}.option.correct{border-color:#69bf83;background:#eefaf2}.option.wrong{border-color:#e79b91;background:#fff1ef}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f5f7fb;min-height:42px}.good{color:var(--ok);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.svgbox{background:radial-gradient(circle at 50% 25%,#fff,#edf3fb);border:1px solid var(--line);border-radius:18px;min-height:300px;display:grid;place-items:center;overflow:hidden;position:relative}
+svg{max-width:100%;height:auto}.label-chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3fb;border:1px solid var(--line);font-weight:700;margin:4px}
+.hotspot{cursor:pointer;transition:.2s}.hotspot:hover,.hotspot.active{filter:drop-shadow(0 0 8px rgba(245,185,66,.9));stroke:#f5b942!important;stroke-width:8!important}
+.touch-target{stroke:transparent;stroke-width:34;fill:none;pointer-events:stroke;cursor:pointer;touch-action:manipulation}
+@media(max-width:800px){.touch-target{stroke-width:46}}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px}.legend button{border:1px solid var(--line);background:#fff;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700;transition:.2s}.legend button.active,.legend .label-chip.active{background:var(--accent);border-color:#d59900;color:#4a3600;box-shadow:0 0 0 3px rgba(245,185,66,.20)}
+.stat{padding:12px;border-radius:16px;background:#f7f9fd;border:1px solid var(--line);text-align:center}.stat b{font-size:1.5rem;display:block}
+.controls{display:grid;gap:14px}.control label{font-weight:800;display:flex;justify-content:space-between;gap:12px}.control input[type=range]{width:100%}
+.cut-stage{position:relative;min-height:380px;background:linear-gradient(#f7fbff,#eaf1fb);border:1px solid var(--line);border-radius:20px;overflow:hidden}.cut-stage svg{width:100%;height:100%}.plane{fill:rgba(245,185,66,.28);stroke:#d59900;stroke-width:3}.section-shape{fill:rgba(36,87,197,.25);stroke:#2457c5;stroke-width:4}.pyr-edge{stroke:#24476d;stroke-width:4;fill:none}.pyr-back{stroke:#8aa0bb;stroke-width:3;stroke-dasharray:8 8;fill:none}.vertex-dot{fill:#24476d;stroke:#ffffff;stroke-width:2.5}.section-dot{fill:#f5b942;stroke:#6f5200;stroke-width:2.5}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:#f9fbff}.mini-pyr{border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:#fbfdff}.mini-pyr svg{height:120px}
+.score-banner{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#eef4ff;border:1px solid #c9d8f4;padding:12px 16px;border-radius:16px}.score-banner strong{font-size:1.2rem}.challenge-list{display:flex;flex-wrap:wrap;gap:8px}.challenge-pill{padding:8px 11px;border-radius:999px;background:#edf1f7;border:1px solid var(--line)}.challenge-pill.done{background:#eaf7ee;border-color:#9ed8ad;color:#176a35}
+textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}.navfoot{display:flex;justify-content:space-between;gap:10px;margin:18px 0 30px}
+.small{font-size:.9rem}.hidden{display:none!important}.center{text-align:center}.result{font-size:1.25rem;font-weight:800}.certificate{background:linear-gradient(135deg,#fff8de,#fff);border:2px solid #f2cd64;border-radius:20px;padding:20px;text-align:center}.concept-note{background:#f7f3ff;border:1px solid #d8c8f4;border-left:5px solid #7b57c5;padding:12px 14px;border-radius:12px;margin:12px 0}.right-angle{fill:none;stroke:#6b7280;stroke-width:3}.measure-label{font-weight:800;transition:.2s}.measure-label.active{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(245,185,66,.85))}.point-mark{fill:#fff;stroke:#24476d;stroke-width:3}.point-letter{font-weight:900;fill:#183153;font-size:18px}.measure-controls button.active{background:var(--accent);border-color:#d59900;color:#4a3600;box-shadow:0 0 0 3px rgba(245,185,66,.20)}.quiz-feedback{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f5f7fb}.option input{margin-right:7px}
+.cut-practice{display:grid;gap:12px}
+.cut-exercise{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdff}
+.cut-exercise p{margin:0 0 10px}
+.cut-exercise select{width:100%;max-width:360px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.cut-exercise select.correct{border-color:#69bf83;background:#eefaf2}
+.cut-exercise select.wrong{border-color:#e79b91;background:#fff1ef}
+.cut-exercise .feedback{margin-top:8px}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr}.badge{text-align:left}.grid2,.grid3{grid-template-columns:1fr}.svgbox{min-height:250px}.match-grid{grid-template-columns:1fr}.app{padding:10px}.card{padding:15px}.cut-stage{min-height:320px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div>
+      <div class="school">CTP de Orosi · Departamento de Matemática</div>
+      <h1>Las pirámides y sus secciones planas</h1>
+      <p>Explora, observa y descubre cómo están formadas las pirámides.</p>
+      <p class="prof">Prof. Juan Carlos Granados</p>
+    </div>
+    <div class="badge"><span>Puntuación</span><strong id="scoreTop">0</strong><span>puntos</span></div>
+  </header>
+  <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+  <div class="topline"><span id="progressText">Pestaña 1 de 9</span><span id="savedText">Progreso guardado automáticamente</span></div>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main>
+    <section class="panel active" data-title="Bienvenida">
+      <div class="card">
+        <h2>1. Bienvenida y exploración inicial</h2>
+        <p class="muted">Objetivo: activar conocimientos previos antes de comenzar.</p>
+        <div class="grid2">
+          <div class="svgbox">
+            <svg viewBox="0 0 460 300" aria-label="Pirámide cuadrangular sin etiquetas">
+              <polygon points="95,225 300,240 380,180 165,165" fill="#dbe7ff" stroke="#24476d" stroke-width="4"/>
+              <polygon points="240,45 95,225 165,165" fill="#adc3f6" stroke="#24476d" stroke-width="4"/>
+              <polygon points="240,45 165,165 380,180" fill="#90acec" stroke="#24476d" stroke-width="4"/>
+              <polygon points="240,45 380,180 300,240" fill="#6f94e8" stroke="#24476d" stroke-width="4"/>
+              <line x1="240" y1="45" x2="95" y2="225" stroke="#24476d" stroke-width="4"/>
+              <line x1="240" y1="45" x2="300" y2="240" stroke="#24476d" stroke-width="4"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Actividad 1: Observa y piensa</h3>
+            <div class="question" data-qid="q1" data-correct="Pirámide" data-points="10">
+              <p><b>¿Cuál de estos sólidos observas?</b></p>
+              <div class="options"></div><div class="feedback"></div>
+            </div>
+            <div class="question" data-qid="q2" data-correct="Una" data-points="10">
+              <p><b>¿Cuántas bases tiene la pirámide?</b></p><div class="options"></div><div class="feedback"></div>
+            </div>
+            <div class="question" data-qid="q3" data-correct="En el ápice" data-points="10">
+              <p><b>¿Dónde se unen todas las caras laterales?</b></p><div class="options"></div><div class="feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Actividad 2: Predicción</h3>
+        <p>Si cortamos una pirámide con un plano, ¿qué figuras crees que pueden aparecer?</p>
+        <textarea id="prediction" placeholder="Escribe tu predicción. No se califica; la compararemos al final."></textarea>
+        <button class="btn secondary" id="savePrediction">Guardar predicción</button>
+        <div class="feedback" id="predictionFeedback"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Partes">
+      <div class="card">
+        <h2>2. Partes de una pirámide</h2>
+        <p class="muted">Primero explora libremente cada parte de la pirámide. Cuando te sientas preparado, inicia el reto.</p>
+
+        <div class="grid2">
+          <div class="svgbox">
+            <svg id="partsPyramid" viewBox="0 0 500 360">
+              <polygon id="base" class="hotspot" points="90,260 315,280 405,205 170,190" fill="#dce8ff" stroke="#24476d" stroke-width="4"/>
+              <polygon id="face" class="hotspot" points="250,50 170,190 405,205" fill="#9db8f1" stroke="#24476d" stroke-width="4" opacity=".9"/>
+              <line id="edge" class="hotspot" x1="250" y1="50" x2="90" y2="260" stroke="#24476d" stroke-width="5"/>
+              <circle id="apex" class="hotspot" cx="250" cy="50" r="10" fill="#e95f4f" stroke="#7c261e" stroke-width="3"/>
+              <line id="height" class="hotspot" x1="250" y1="50" x2="250" y2="225" stroke="#19a55a" stroke-width="5" stroke-dasharray="8 6"/>
+              <line id="apothem" class="hotspot" x1="250" y1="50" x2="287" y2="198" stroke="#cf3ea7" stroke-width="5"/>
+              <line id="baseApothem" class="hotspot" x1="250" y1="225" x2="287" y2="198" stroke="#2c9cab" stroke-width="5"/>
+
+              <!-- Zonas táctiles invisibles ampliadas para celular -->
+              <line id="touch-height" class="touch-target" data-touch-part="height" x1="250" y1="62" x2="250" y2="220"/>
+              <line id="touch-apothem" class="touch-target" data-touch-part="apothem" x1="258" y1="66" x2="285" y2="192"/>
+              <line id="touch-baseApothem" class="touch-target" data-touch-part="baseApothem" x1="253" y1="221" x2="284" y2="199"/>
+
+              <circle id="vertex" class="hotspot" cx="90" cy="260" r="9" fill="#f5b942" stroke="#8f6500" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div>
+            <div id="exploreParts">
+              <span class="label-chip">1. EXPLORACIÓN</span>
+              <h3 style="margin-top:12px">Conoce las partes</h3>
+              <p class="muted">Toca directamente una parte de la figura o selecciona su nombre. El elemento y su nombre se iluminarán al mismo tiempo.</p>
+
+              <div class="legend" id="partLegend"></div>
+
+              <div class="concept-note" style="margin-top:16px">
+                <h3 id="partName" style="margin:0 0 6px">Selecciona un elemento</h3>
+                <p id="partDef" class="muted" style="margin:0">La definición aparecerá aquí.</p>
+              </div>
+
+              <button class="btn accent" id="startPartsChallenge" style="margin-top:8px">Tomar reto →</button>
+            </div>
+
+            <div id="partsChallengeBox" class="hidden">
+              <span class="label-chip">2. RETO</span>
+              <h3 style="margin-top:12px">Señala el elemento solicitado</h3>
+              <p class="muted">Ahora identifica cada parte tocando únicamente la figura. Los nombres funcionan como indicadores: se iluminarán solo cuando selecciones el elemento correspondiente en la pirámide.</p>
+
+              <div class="legend" id="challengeLegend"></div>
+
+              <div class="score-banner" style="margin-top:14px">
+                <div>
+                  <span class="small muted">Busca ahora:</span>
+                  <strong id="partChallenge" style="display:block;margin-top:4px">BASE</strong>
+                </div>
+                <span class="label-chip" id="challengeProgress">1 de 8</span>
+              </div>
+
+              <div id="partChallengeFeedback" class="feedback" style="margin-top:12px"></div>
+              <button class="btn secondary" id="backToExplore" style="margin-top:10px">← Volver a explorar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Actividad 2: Relaciona</h3>
+        <p class="muted">Selecciona en cada fila la definición correcta.</p>
+        <div id="matchParts"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Altura y apotema">
+      <div class="card">
+        <h2>3. Altura, apotema de la base y apotema de la pirámide</h2>
+        <p class="muted">Diferencia tres segmentos relacionados que suelen confundirse.</p>
+        <div class="concept-note"><b>Distinción importante:</b> en una pirámide regular, la <b>apotema de la base</b> va desde el centro de la base hasta el punto medio de uno de sus lados. La <b>apotema de la pirámide</b> va desde el ápice hasta el punto medio de ese mismo lado y está sobre una cara lateral.</div>
+        <div class="grid2">
+          <div class="svgbox">
+            <svg viewBox="0 0 500 360" aria-label="Pirámide con altura y apotemas identificadas mediante los puntos O, A y B">
+              <polygon points="90,260 315,280 405,205 170,190" fill="#dce8ff" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="50" x2="90" y2="260" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="50" x2="315" y2="280" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="50" x2="405" y2="205" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="50" x2="170" y2="190" stroke="#24476d" stroke-width="4"/>
+              <line id="heightLine" x1="250" y1="50" x2="250" y2="225" stroke="#19a55a" stroke-width="6" stroke-dasharray="8 6"/>
+              <line id="apothemLine" x1="250" y1="50" x2="287" y2="198" stroke="#cf3ea7" stroke-width="6"/>
+              <line id="baseApothemLine" x1="250" y1="225" x2="287" y2="198" stroke="#2c9cab" stroke-width="6"/>
+              <path class="right-angle" d="M250 213 L261 213 L261 221"/>
+              <circle class="point-mark" cx="250" cy="50" r="7"/>
+              <circle class="point-mark" cx="250" cy="225" r="7"/>
+              <circle class="point-mark" cx="287" cy="198" r="7"/>
+              <text class="point-letter" x="235" y="38">O</text>
+              <text class="point-letter" x="232" y="247">A</text>
+              <text class="point-letter" x="296" y="194">B</text>
+              <text id="heightLabel" class="measure-label" x="175" y="140" fill="#13753d">Altura OA</text>
+              <text id="apothemLabel" class="measure-label" x="298" y="120" fill="#9d287e">Apotema de la pirámide OB</text>
+              <text id="baseApothemLabel" class="measure-label" x="300" y="228" fill="#237985">Apotema de la base AB</text>
+            </svg>
+          </div>
+          <div>
+            <div class="legend measure-controls">
+              <button data-show="height">Altura OA</button><button data-show="apothem">Apotema de la pirámide OB</button><button data-show="baseApothem">Apotema de la base AB</button><button data-show="both">Mostrar las tres</button>
+            </div>
+            <div class="concept-note"><b>Notación:</b> O es el ápice, A es el pie de la altura (centro de la base) y B es el punto medio de un lado de la base. Por eso, <b>OA</b> representa la altura, <b>AB</b> la apotema de la base y <b>OB</b> la apotema de la pirámide.</div>
+            <div class="question" data-qid="q4" data-correct="El segmento perpendicular a la base" data-points="10">
+              <p><b>¿Cuál segmento representa la altura?</b></p><div class="options"></div><div class="feedback"></div>
+            </div>
+            <div class="question" data-qid="q9" data-correct="Del centro de la base al punto medio de uno de sus lados" data-points="10">
+              <p><b>En una pirámide regular, ¿qué describe la apotema de la base?</b></p><div class="options"></div><div class="feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><h3>Verdadero o falso</h3><div id="vfQuestions"></div></div>
+      <div class="card"><h3>Completa</h3><p>La <input id="heightInput" style="max-width:180px;padding:8px;border:1px solid var(--line);border-radius:8px"> es la distancia perpendicular desde el ápice hasta la base.</p><button class="btn" id="checkHeightInput">Comprobar</button><div class="feedback" id="heightInputFeedback"></div></div>
+    </section>
+
+    <section class="panel" data-title="Tipos">
+      <div class="card"><h2>4. Tipos de pirámides</h2><p class="muted">Se clasifican según la forma de la base.</p><div class="grid3" id="gallery"></div></div>
+      <div class="card">
+        <div class="question" data-qid="q5" data-correct="Pentagonal" data-points="10"><p><b>¿Qué nombre recibe una pirámide cuya base es un pentágono?</b></p><div class="options"></div><div class="feedback"></div></div>
+      </div>
+      <div class="card"><h3>Emparejar</h3><div id="typeMatch"></div></div>
+    </section>
+
+    <section class="panel" data-title="Secciones planas">
+      <div class="card">
+        <h2>5. Secciones planas</h2>
+        <p><b>Una sección plana</b> es la figura que se obtiene al cortar un sólido mediante un plano.</p>
+        <div class="grid2">
+          <div class="svgbox">
+            <svg viewBox="0 0 500 340">
+              <polygon points="80,265 320,280 420,210 160,190" fill="#dce8ff" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="45" x2="80" y2="265" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="45" x2="320" y2="280" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="45" x2="420" y2="210" stroke="#24476d" stroke-width="4"/>
+              <line x1="250" y1="45" x2="160" y2="190" stroke="#24476d" stroke-width="4"/>
+              <polygon points="141,186 295,195 359,151 192,138" class="plane"/>
+              <polygon points="141,186 295,195 359,151 192,138" class="section-shape" opacity=".55"/>
+
+              <!-- Vértices de la pirámide -->
+              <circle class="vertex-dot" cx="250" cy="45" r="6"/>
+              <circle class="vertex-dot" cx="80" cy="265" r="6"/>
+              <circle class="vertex-dot" cx="320" cy="280" r="6"/>
+              <circle class="vertex-dot" cx="420" cy="210" r="6"/>
+              <circle class="vertex-dot" cx="160" cy="190" r="6"/>
+
+              <!-- Puntos de intersección de la sección plana -->
+              <circle class="section-dot" cx="141" cy="186" r="6"/>
+              <circle class="section-dot" cx="295" cy="195" r="6"/>
+              <circle class="section-dot" cx="359" cy="151" r="6"/>
+              <circle class="section-dot" cx="192" cy="138" r="6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="question" data-qid="q6" data-correct="Una figura geométrica" data-points="10"><p><b>¿Qué produce la sección plana?</b></p><div class="options"></div><div class="feedback"></div></div>
+            <div class="question" data-qid="q7" data-correct="Pirámide cortada" data-points="10"><p><b>Selecciona el ejemplo que representa una sección plana.</b></p><div class="options"></div><div class="feedback"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Cortes">
+      <div class="card">
+        <h2>6. Cortes paralelos y otros cortes</h2>
+        <div class="score-banner">
+          <div>
+            <strong>Regla de oro</strong><br>
+            Un plano paralelo a la base produce una figura semejante a la base.
+          </div>
+          <span class="label-chip">Idea clave</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Parte A: cortes paralelos</h3>
+        <div id="parallelExamples" class="grid3"></div>
+      </div>
+
+      <div class="card">
+        <h3>Parte B: cortes no paralelos</h3>
+        <p>Cuando el plano cambia de posición o inclinación, la sección obtenida puede cambiar. Por eso, en los ejercicios se indica cómo atraviesa la pirámide.</p>
+        <div class="question" data-qid="q8" data-correct="Puede cambiar según la posición del plano" data-points="10">
+          <p><b>¿Qué ocurre cuando el plano no es paralelo a la base?</b></p>
+          <div class="options"></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Parte C: Completa seleccionando la respuesta</h3>
+        <p class="muted">Resuelve los 9 ejercicios. No necesitas escribir: selecciona la figura que se obtiene en cada corte.</p>
+        <div id="cutPractice" class="cut-practice"></div>
+      </div>
+
+      <div class="card">
+        <h3>Regla de oro</h3>
+        <p class="muted">Selecciona la palabra que completa correctamente la oración.</p>
+        <p>
+          Un plano
+          <select id="goldSelect" style="max-width:220px;padding:8px;border:1px solid var(--line);border-radius:8px">
+            <option value="">Selecciona...</option>
+          </select>
+          a la base produce una figura semejante a la base.
+        </p>
+        <button class="btn" id="checkGold">Comprobar</button>
+        <div class="feedback" id="goldFeedback"></div>
+      </div>
+    </section>
+
+    <section class="panel" data-title="Laboratorio">
+      <div class="card">
+        <h2>7. Laboratorio de cortes</h2>
+        <p class="muted">Experimenta con el tipo de pirámide y la altura del corte. En este laboratorio el plano se mantiene paralelo a la base (0°).</p>
+        <div class="grid2">
+          <div class="controls">
+            <div class="control"><label>Tipo de pirámide</label><select id="labType"><option value="3">Triangular</option><option value="4" selected>Cuadrangular</option><option value="5">Pentagonal</option><option value="6">Hexagonal</option></select></div>
+            <div class="control"><label>Altura del corte <span id="hVal">55%</span></label><input id="cutHeight" type="range" min="20" max="82" value="55"></div>
+            <div class="control"><label>Inclinación del plano</label><div class="label-chip">0° · Paralelo a la base</div></div>
+            <button class="btn accent" id="doCut">REALIZAR CORTE</button>
+            <div class="card" style="box-shadow:none;margin:0"><strong>Resultado</strong><p id="labResult" class="result">Cuadrado semejante a la base</p><p id="labExplanation" class="muted">El plano es paralelo a la base.</p></div>
+          </div>
+          <div class="cut-stage"><svg id="labSvg" viewBox="0 0 520 380"></svg></div>
+        </div>
+      </div>
+      <div class="card"><h3>Descubrimiento</h3><p>Prueba varios valores de altura. ¿Qué permanece igual en la forma de la sección cuando el plano siempre es paralelo a la base?</p><textarea id="labReflection" placeholder="Escribe lo que observas..."></textarea><button class="btn secondary" id="saveLabReflection">Guardar observación</button></div>
+    </section>
+
+    <section class="panel" data-title="Evaluación">
+      <div class="card"><h2>8. Evaluación final</h2><p class="muted">15 preguntas aleatorias de partes, clasificación y secciones planas.</p><button class="btn" id="startQuiz">Generar evaluación</button></div>
+      <div id="quizArea"></div>
+      <div class="card hidden" id="quizResult"></div>
+    </section>
+
+    <section class="panel" data-title="Desafío final">
+      <div class="card">
+        <h2>9. Desafío final gamificado</h2>
+        <p>Identifica todos los elementos de la pirámide. Cada elemento encontrado se marcará como completado.</p>
+        <div class="challenge-list" id="challengeList"></div>
+        <div class="grid2" style="margin-top:14px">
+          <div class="svgbox">
+            <svg id="finalPyramid" viewBox="0 0 500 360">
+              <polygon id="f-base" class="hotspot" points="90,260 315,280 405,205 170,190" fill="#dce8ff" stroke="#24476d" stroke-width="4"/>
+              <polygon id="f-face" class="hotspot" points="250,50 170,190 405,205" fill="#9db8f1" stroke="#24476d" stroke-width="4"/>
+              <line id="f-edge" class="hotspot" x1="250" y1="50" x2="90" y2="260" stroke="#24476d" stroke-width="5"/>
+              <circle id="f-apex" class="hotspot" cx="250" cy="50" r="10" fill="#e95f4f" stroke="#7c261e" stroke-width="3"/>
+              <line id="f-height" class="hotspot" x1="250" y1="50" x2="250" y2="225" stroke="#19a55a" stroke-width="6" stroke-dasharray="8 6"/>
+              <line id="f-apothem" class="hotspot" x1="250" y1="50" x2="287" y2="198" stroke="#cf3ea7" stroke-width="6"/>
+              <line id="f-baseApothem" class="hotspot" x1="250" y1="225" x2="287" y2="198" stroke="#2c9cab" stroke-width="6"/>
+              <circle id="f-vertex" class="hotspot" cx="90" cy="260" r="9" fill="#f5b942" stroke="#8f6500" stroke-width="3"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="finalPrompt">Busca: BASE</h3>
+            <div id="finalFeedback" class="feedback"></div>
+            <div id="finalCertificate" class="certificate hidden">
+              <h2>🏆 Maestro de las Pirámides</h2><p id="finalScoreText"></p><p id="predictionCompare"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="navfoot"><button class="btn secondary" id="prevBtn">← Anterior</button><button class="btn" id="nextBtn">Siguiente →</button></div>
+</div>
+<script>
+const panels=[...document.querySelectorAll('.panel')]; const tabsEl=document.getElementById('tabs');
+let state=JSON.parse(localStorage.getItem('piramidesCTP'))||{tab:0,score:0,answered:{},prediction:'',reflection:'',doneTabs:{}};
+let current=Math.min(state.tab||0,8);
+function save(){state.tab=current;localStorage.setItem('piramidesCTP',JSON.stringify(state));document.getElementById('savedText').textContent='Progreso guardado automáticamente';}
+function addScore(n,id){if(id&&state.answered[id])return; state.score+=n;if(id)state.answered[id]=true;save();renderScore();}
+function renderScore(){document.getElementById('scoreTop').textContent=state.score}
+panels.forEach((p,i)=>{let b=document.createElement('button');b.className='tab-btn';b.textContent=(i+1)+'. '+p.dataset.title;b.onclick=()=>showTab(i);tabsEl.appendChild(b)});
+function showTab(i){current=Math.max(0,Math.min(8,i));panels.forEach((p,j)=>p.classList.toggle('active',j===current));[...tabsEl.children].forEach((b,j)=>{b.classList.toggle('active',j===current);b.classList.toggle('done',!!state.doneTabs[j])});document.getElementById('progressBar').style.width=((current+1)/9*100)+'%';document.getElementById('progressText').textContent=`Pestaña ${current+1} de 9`;document.getElementById('prevBtn').disabled=current===0;document.getElementById('nextBtn').textContent=current===8?'Finalizado':'Siguiente →';save();window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('prevBtn').onclick=()=>showTab(current-1);document.getElementById('nextBtn').onclick=()=>{state.doneTabs[current]=true;save();if(current<8)showTab(current+1)};
+
+const qData={
+q1:['Cubo','Prisma','Pirámide','Cono'],q2:['Ninguna','Una','Dos','Cuatro'],q3:['En la base','En una arista','En el ápice','En el centro'],
+q4:['El segmento perpendicular a la base','El segmento sobre una cara lateral','Una arista de la base'],
+q5:['Triangular','Cuadrangular','Pentagonal','Hexagonal'],q6:['Una línea','Una figura geométrica','Un vértice','Una arista'],q7:['Esfera','Pirámide cortada','Prisma'],
+q8:['Siempre aparece un triángulo','Siempre aparece un trapecio','Puede cambiar según la posición del plano'],
+q9:['Del centro de la base al punto medio de uno de sus lados','Del ápice al centro de la base','Del ápice al punto medio de un lado de la base','Entre dos vértices de la base']};
+const qFeedback={
+q1:'Una pirámide tiene una sola base poligonal y caras laterales triangulares que se unen en un ápice.',
+q2:'A diferencia de un prisma, una pirámide posee una sola base.',
+q3:'Las caras laterales triangulares convergen en el ápice.',
+q4:'La altura baja desde el ápice perpendicularmente al plano de la base.',
+q5:'El nombre de la pirámide depende del polígono que forma su base.',
+q6:'Al intersectar un sólido con un plano se obtiene una figura geométrica plana.',
+q7:'Debe observarse un plano atravesando el sólido y la figura que deja como intersección.',
+q8:'Si el plano cambia de posición o inclinación, también puede cambiar la forma de la sección.',
+q9:'La apotema de la base pertenece al polígono regular de la base: une su centro con el punto medio de un lado.'};
+function shuffled(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+document.querySelectorAll('.question').forEach(q=>{let id=q.dataset.qid, opts=qData[id];if(!opts)return;let box=q.querySelector('.options');shuffled(opts).forEach(o=>{let d=document.createElement('div');d.className='option';d.textContent=o;d.onclick=()=>answerQuestion(q,o,d);box.appendChild(d)});if(state.answered[id])q.querySelector('.feedback').innerHTML='<span class="good">Actividad ya respondida.</span>'});
+function answerQuestion(q,choice,el){let correct=q.dataset.correct, fb=q.querySelector('.feedback');q.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));if(choice===correct){el.classList.add('correct');fb.innerHTML='<span class="good">✅ Correcto.</span> '+(qFeedback[q.dataset.qid]||'');addScore(Number(q.dataset.points||0),q.dataset.qid)}else{el.classList.add('wrong');fb.innerHTML='<span class="bad">❌ Aún no.</span> '+(qFeedback[q.dataset.qid]||'Revisa nuevamente la figura o la explicación.')+' <b>Intenta otra opción.</b>'}}
+
+document.getElementById('prediction').value=state.prediction||'';document.getElementById('savePrediction').onclick=()=>{state.prediction=document.getElementById('prediction').value.trim();save();document.getElementById('predictionFeedback').innerHTML='<span class="good">Predicción guardada.</span>'};
+
+const parts={base:['Base','Polígono que sirve de base a la pirámide.'],apex:['Ápice','Vértice especial donde se unen todas las caras laterales.'],edge:['Arista','Segmento común entre dos caras.'],face:['Cara lateral','Cada triángulo que conecta la base con el ápice.'],vertex:['Vértice de la base','Punto de la base donde se unen dos aristas de ese polígono.'],height:['Altura','Distancia perpendicular desde el ápice hasta el plano de la base.'],apothem:['Apotema de la pirámide','En una pirámide regular, segmento sobre una cara lateral que une el ápice con el punto medio de un lado de la base.'],baseApothem:['Apotema de la base','En una base regular, segmento que une el centro de la base con el punto medio de uno de sus lados.']};
+
+let partsMode='explore';
+const challengeOrder=['base','edge','apex','face','vertex','height','baseApothem','apothem'];
+let challengeIndex=0;
+const partLegend=document.getElementById('partLegend');
+const challengeLegend=document.getElementById('challengeLegend');
+
+function makePartLegend(container,prefix,interactive=true){
+  Object.keys(parts).forEach(k=>{
+    let el;
+    if(interactive){
+      el=document.createElement('button');
+      el.type='button';
+      el.addEventListener('click',()=>highlightPart(k,true));
+    }else{
+      el=document.createElement('span');
+      el.className='label-chip';
+      el.setAttribute('aria-hidden','true');
+    }
+    el.textContent=parts[k][0];
+    el.dataset.part=k;
+    el.id=prefix+k;
+    container.appendChild(el);
+  });
+}
+makePartLegend(partLegend,'legend-',true);
+makePartLegend(challengeLegend,'challenge-',false);
+
+Object.keys(parts).forEach(k=>{
+  document.getElementById(k).addEventListener('click',()=>partClicked(k));
+});
+
+document.querySelectorAll('#partsPyramid [data-touch-part]').forEach(el=>{
+  el.addEventListener('click',e=>{
+    e.stopPropagation();
+    partClicked(el.dataset.touchPart);
+  });
+  el.addEventListener('pointerup',e=>{
+    if(e.pointerType==='touch'){
+      e.preventDefault();
+    }
+  });
+});
+
+function setPartNameHighlight(k){
+  document.querySelectorAll('#partLegend button,#challengeLegend [data-part]').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll(`[data-part="${k}"]`).forEach(b=>b.classList.add('active'));
+}
+
+function highlightPart(k,showDefinition=true){
+  document.querySelectorAll('#partsPyramid .hotspot').forEach(x=>x.classList.remove('active'));
+  document.getElementById(k).classList.add('active');
+  setPartNameHighlight(k);
+  if(showDefinition){
+    document.getElementById('partName').textContent=parts[k][0];
+    document.getElementById('partDef').textContent=parts[k][1];
+  }
+}
+
+function updatePartChallenge(){
+  if(challengeIndex<challengeOrder.length){
+    const target=challengeOrder[challengeIndex];
+    document.getElementById('partChallenge').textContent=parts[target][0].toUpperCase();
+    document.getElementById('challengeProgress').textContent=`${challengeIndex+1} de ${challengeOrder.length}`;
+  }else{
+    document.getElementById('partChallenge').textContent='¡RETO COMPLETADO!';
+    document.getElementById('challengeProgress').textContent=`${challengeOrder.length} de ${challengeOrder.length}`;
+  }
+}
+
+function startPartsChallenge(){
+  partsMode='challenge';
+  challengeIndex=0;
+  document.getElementById('exploreParts').classList.add('hidden');
+  document.getElementById('partsChallengeBox').classList.remove('hidden');
+  document.getElementById('partChallengeFeedback').innerHTML='<span class="muted">Selecciona en la figura la parte que se solicita.</span>';
+  document.querySelectorAll('#partsPyramid .hotspot').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('#partLegend button,#challengeLegend [data-part]').forEach(b=>b.classList.remove('active'));
+  updatePartChallenge();
+}
+
+function backToExplore(){
+  partsMode='explore';
+  document.getElementById('partsChallengeBox').classList.add('hidden');
+  document.getElementById('exploreParts').classList.remove('hidden');
+  document.querySelectorAll('#partsPyramid .hotspot').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('#partLegend button,#challengeLegend [data-part]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('partName').textContent='Selecciona un elemento';
+  document.getElementById('partDef').textContent='La definición aparecerá aquí.';
+}
+
+document.getElementById('startPartsChallenge').onclick=startPartsChallenge;
+document.getElementById('backToExplore').onclick=backToExplore;
+
+function partClicked(k){
+  if(partsMode==='explore'){
+    highlightPart(k,true);
+    return;
+  }
+
+  highlightPart(k,false);
+
+  if(challengeIndex>=challengeOrder.length) return;
+
+  const target=challengeOrder[challengeIndex];
+  const feedback=document.getElementById('partChallengeFeedback');
+
+  if(k===target){
+    addScore(10,'part'+challengeIndex);
+    challengeIndex++;
+    feedback.innerHTML='<span class="good">✅ Correcto. +10 puntos</span> El elemento y su nombre quedaron resaltados.';
+    updatePartChallenge();
+
+    if(challengeIndex===challengeOrder.length){
+      feedback.innerHTML='<span class="good">🏆 ¡Excelente! Completaste el reto de las partes de la pirámide.</span>';
+    }
+  }else{
+    feedback.innerHTML='<span class="bad">❌ Esa no es la parte solicitada.</span> Observa la figura e inténtalo nuevamente.';
+  }
+}
+
+const partMatches=[['Ápice','Vértice donde se unen las caras laterales'],['Base','Polígono que sirve de base a la pirámide'],['Arista','Segmento común entre dos caras'],['Vértice de la base','Punto de la base donde se unen dos aristas']];
+partMatches.forEach((m,i)=>{let row=document.createElement('div');row.className='match-grid';row.innerHTML=`<div class="match-item"><b>${m[0]}</b></div><div class="match-item"><select data-match="${i}"><option value="">Selecciona...</option>${partMatches.map(x=>`<option>${x[1]}</option>`).join('')}</select> <span></span></div>`;document.getElementById('matchParts').appendChild(row)});
+document.querySelectorAll('[data-match]').forEach(s=>s.onchange=()=>{let i=+s.dataset.match,span=s.nextElementSibling;if(s.value===partMatches[i][1]){span.textContent=' ✅';addScore(5,'match'+i)}else span.textContent=' ❌'});
+
+const heightLine=document.getElementById('heightLine'),apothemLine=document.getElementById('apothemLine'),baseApothemLine=document.getElementById('baseApothemLine');
+const heightLabel=document.getElementById('heightLabel'),apothemLabel=document.getElementById('apothemLabel'),baseApothemLabel=document.getElementById('baseApothemLabel');
+const measureButtons=[...document.querySelectorAll('.measure-controls [data-show]')];
+function selectMeasure(v,button){
+  [heightLine,apothemLine,baseApothemLine].forEach(x=>x.style.opacity=.15);
+  [heightLabel,apothemLabel,baseApothemLabel].forEach(x=>{x.style.opacity=.25;x.classList.remove('active')});
+  measureButtons.forEach(x=>x.classList.remove('active'));
+  if(button)button.classList.add('active');
+  if(v==='height'){heightLine.style.opacity=1;heightLabel.style.opacity=1;heightLabel.classList.add('active')}
+  else if(v==='apothem'){apothemLine.style.opacity=1;apothemLabel.style.opacity=1;apothemLabel.classList.add('active')}
+  else if(v==='baseApothem'){baseApothemLine.style.opacity=1;baseApothemLabel.style.opacity=1;baseApothemLabel.classList.add('active')}
+  else{[heightLine,apothemLine,baseApothemLine].forEach(x=>x.style.opacity=1);[heightLabel,apothemLabel,baseApothemLabel].forEach(x=>{x.style.opacity=1;x.classList.add('active')})}
+}
+measureButtons.forEach(b=>b.onclick=()=>selectMeasure(b.dataset.show,b));
+const vfs=[['La altura de la pirámide es perpendicular al plano de la base.','Verdadero','La altura se mide perpendicularmente desde el ápice hasta la base.'],['La apotema de la pirámide se encuentra sobre una cara lateral.','Verdadero','En una pirámide regular, es la altura de una cara lateral triangular.'],['La apotema de la base va del centro de la base al punto medio de uno de sus lados.','Verdadero','Esta definición corresponde a una base poligonal regular.'],['La altura, la apotema de la base y la apotema de la pirámide siempre tienen la misma medida.','Falso','Son segmentos diferentes y, en general, tienen medidas distintas.'],['La apotema de la base sale desde el ápice.','Falso','La apotema de la base comienza en el centro de la base, no en el ápice.']];
+vfs.forEach((x,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<p><b>${x[0]}</b></p><div class="options"><div class="option">Verdadero</div><div class="option">Falso</div></div><div class="feedback"></div>`;d.querySelectorAll('.option').forEach(o=>o.onclick=()=>{d.querySelectorAll('.option').forEach(z=>z.classList.remove('correct','wrong'));if(o.textContent===x[1]){o.classList.add('correct');d.querySelector('.feedback').innerHTML='<span class="good">✅ Correcto.</span> '+x[2];addScore(5,'vf'+i)}else{o.classList.add('wrong');d.querySelector('.feedback').innerHTML='<span class="bad">❌ Aún no.</span> '+x[2]+' <b>Intenta nuevamente.</b>'}});document.getElementById('vfQuestions').appendChild(d)});
+document.getElementById('checkHeightInput').onclick=()=>{let ok=document.getElementById('heightInput').value.trim().toLowerCase()==='altura';document.getElementById('heightInputFeedback').innerHTML=ok?'<span class="good">✅ Correcto.</span>':'<span class="bad">❌ Revisa la definición.</span>';if(ok)addScore(5,'heightFill')};
+
+function miniSvg(n){let names={3:'Triangular',4:'Cuadrangular',5:'Pentagonal',6:'Hexagonal'};return `<div class="mini-pyr"><svg viewBox="0 0 180 130"><polygon points="25,100 95,112 155,92 80,80" fill="#dce8ff" stroke="#24476d" stroke-width="3"/><line x1="90" y1="15" x2="25" y2="100" stroke="#24476d" stroke-width="3"/><line x1="90" y1="15" x2="95" y2="112" stroke="#24476d" stroke-width="3"/><line x1="90" y1="15" x2="155" y2="92" stroke="#24476d" stroke-width="3"/><line x1="90" y1="15" x2="80" y2="80" stroke="#24476d" stroke-width="3"/></svg><b>Pirámide ${names[n].toLowerCase()}</b><div class="small">Base: ${['','','','Triángulo','Cuadrado','Pentágono','Hexágono'][n]} · Caras laterales: ${n}</div></div>`}
+[3,4,5,6].forEach(n=>document.getElementById('gallery').insertAdjacentHTML('beforeend',miniSvg(n)));
+const typePairs=[['Triángulo','Pirámide triangular'],['Cuadrado','Pirámide cuadrangular'],['Pentágono','Pirámide pentagonal'],['Hexágono','Pirámide hexagonal']];
+typePairs.forEach((p,i)=>{let row=document.createElement('div');row.className='match-grid';row.innerHTML=`<div class="match-item"><b>${p[0]}</b></div><div class="match-item"><select data-type="${i}"><option value="">Selecciona...</option>${typePairs.map(x=>`<option>${x[1]}</option>`).join('')}</select><span></span></div>`;document.getElementById('typeMatch').appendChild(row)});document.querySelectorAll('[data-type]').forEach(s=>s.onchange=()=>{let i=+s.dataset.type;if(s.value===typePairs[i][1]){s.nextElementSibling.textContent=' ✅';addScore(5,'tm'+i)}else s.nextElementSibling.textContent=' ❌'});
+
+const pEx=[['Triangular','Triángulo'],['Cuadrangular','Cuadrado'],['Pentagonal','Pentágono']];
+pEx.forEach(x=>{
+  let d=document.createElement('div');
+  d.className='stat';
+  d.innerHTML=`<b>${x[1]}</b><span>Pirámide ${x[0].toLowerCase()} + corte paralelo</span>`;
+  document.getElementById('parallelExamples').appendChild(d)
+});
+
+const cutExercises=[
+  {
+    q:'En una pirámide recta de base cuadrada, al realizar un corte con un plano paralelo a la base se obtiene:',
+    options:['Un cuadrado semejante a la base','Un triángulo','Un trapecio','Un círculo'],
+    correct:'Un cuadrado semejante a la base',
+    feedback:'Al ser paralelo a la base cuadrada, la sección conserva su forma: se obtiene un cuadrado semejante.'
+  },
+  {
+    q:'En una pirámide recta de base cuadrada, un plano perpendicular a la base que pasa por el ápice produce:',
+    options:['Un triángulo','Un cuadrado','Un pentágono','Un círculo'],
+    correct:'Un triángulo',
+    feedback:'Si el plano perpendicular pasa por el ápice y corta la base, la sección es triangular.'
+  },
+  {
+    q:'En una pirámide recta de base cuadrada, un plano perpendicular que no pasa por el ápice y corta cuatro aristas produce:',
+    options:['Un trapecio','Un triángulo','Un cuadrado semejante','Un círculo'],
+    correct:'Un trapecio',
+    feedback:'En esta posición, el plano intersecta cuatro aristas y forma una sección cuadrilateral con forma de trapecio.'
+  },
+  {
+    q:'En una pirámide recta de base rectangular, al realizar un corte con un plano paralelo a la base se obtiene:',
+    options:['Un rectángulo semejante a la base','Un triángulo','Un trapecio','Un hexágono'],
+    correct:'Un rectángulo semejante a la base',
+    feedback:'Todo corte paralelo a la base produce una figura semejante a esa base; aquí se obtiene un rectángulo.'
+  },
+  {
+    q:'En una pirámide recta de base rectangular, un plano perpendicular a la base que pasa por el ápice produce:',
+    options:['Un triángulo','Un rectángulo semejante','Un trapecio','Un pentágono'],
+    correct:'Un triángulo',
+    feedback:'Al pasar por el ápice, el corte perpendicular forma una sección triangular.'
+  },
+  {
+    q:'En una pirámide recta de base rectangular, un plano perpendicular que no pasa por el ápice y corta cuatro aristas produce:',
+    options:['Un trapecio','Un triángulo','Un rectángulo semejante','Un círculo'],
+    correct:'Un trapecio',
+    feedback:'Cuando este plano perpendicular atraviesa cuatro aristas sin pasar por el ápice, la sección mostrada es un trapecio.'
+  },
+  {
+    q:'En una pirámide recta de base triangular, al realizar un corte con un plano paralelo a la base se obtiene:',
+    options:['Un triángulo semejante a la base','Un cuadrado','Un trapecio','Un círculo'],
+    correct:'Un triángulo semejante a la base',
+    feedback:'Como el plano es paralelo a la base triangular, se obtiene otro triángulo semejante a ella.'
+  },
+  {
+    q:'En una pirámide recta de base triangular, un plano perpendicular a la base que pasa por el ápice produce:',
+    options:['Un triángulo','Un cuadrado','Un pentágono','Un círculo'],
+    correct:'Un triángulo',
+    feedback:'El plano perpendicular que pasa por el ápice determina una sección triangular.'
+  },
+  {
+    q:'En una pirámide recta de base triangular, un plano perpendicular que corta tres aristas produce:',
+    options:['Un triángulo','Un trapecio','Un rectángulo','Un hexágono'],
+    correct:'Un triángulo',
+    feedback:'Al intersectar tres aristas, la sección queda determinada por tres puntos y forma un triángulo.'
+  }
+];
+
+function renderCutPractice(){
+  const box=document.getElementById('cutPractice');
+  box.innerHTML='';
+  cutExercises.forEach((ex,i)=>{
+    const wrap=document.createElement('div');
+    wrap.className='cut-exercise';
+    const opts=shuffled(ex.options);
+    wrap.innerHTML=`
+      <p><b>${i+1}. ${ex.q}</b></p>
+      <select data-cut-ex="${i}">
+        <option value="">Selecciona una respuesta...</option>
+        ${opts.map(o=>`<option value="${o}">${o}</option>`).join('')}
+      </select>
+      <div class="feedback" id="cutFb${i}"></div>
+    `;
+    box.appendChild(wrap);
+  });
+
+  document.querySelectorAll('[data-cut-ex]').forEach(sel=>{
+    sel.addEventListener('change',()=>{
+      const i=+sel.dataset.cutEx;
+      const ex=cutExercises[i];
+      const fb=document.getElementById('cutFb'+i);
+      sel.classList.remove('correct','wrong');
+
+      if(!sel.value){
+        fb.innerHTML='';
+        return;
+      }
+
+      if(sel.value===ex.correct){
+        sel.classList.add('correct');
+        fb.innerHTML='<span class="good">✅ Correcto.</span> '+ex.feedback;
+        addScore(5,'cutEx'+i);
+      }else{
+        sel.classList.add('wrong');
+        fb.innerHTML='<span class="bad">❌ Aún no.</span> '+ex.feedback+' <b>Intenta otra opción.</b>';
+      }
+    });
+  });
+}
+renderCutPractice();
+
+const goldOptions=shuffled(['paralelo','perpendicular','oblicuo']);
+const goldSelect=document.getElementById('goldSelect');
+goldOptions.forEach(o=>{
+  const op=document.createElement('option');
+  op.value=o;
+  op.textContent=o.charAt(0).toUpperCase()+o.slice(1);
+  goldSelect.appendChild(op);
+});
+
+document.getElementById('checkGold').onclick=()=>{
+  let ok=goldSelect.value==='paralelo';
+  document.getElementById('goldFeedback').innerHTML=ok
+    ?'<span class="good">✅ Correcto.</span> Un corte paralelo produce una sección semejante a la base.'
+    :'<span class="bad">❌ Revisa la regla de oro.</span> El plano debe mantener la misma dirección que la base.';
+  if(ok)addScore(5,'gold')
+};
+
+function polygonPoints(cx,cy,r,n,rot=-Math.PI/2){let a=[];for(let i=0;i<n;i++){let t=rot+i*2*Math.PI/n;a.push([cx+r*Math.cos(t),cy+r*.48*Math.sin(t)])}return a}
+function drawLab(){
+  let n=+document.getElementById('labType').value,h=+document.getElementById('cutHeight').value;
+  document.getElementById('hVal').textContent=h+'%';
+  let svg=document.getElementById('labSvg');
+  let base=polygonPoints(260,310,150,n,Math.PI/2);
+  let apex=[260,55];
+  let html=`<polygon points="${base.map(p=>p.join(',')).join(' ')}" fill="#dce8ff" stroke="#24476d" stroke-width="4"/>`;
+  base.forEach((p,i)=>html+=`<line x1="${apex[0]}" y1="${apex[1]}" x2="${p[0]}" y2="${p[1]}" class="${i>Math.floor(n/2)?'pyr-back':'pyr-edge'}"/>`);
+  let t=(h-20)/62*.67+.18;
+  let sec=base.map(p=>[apex[0]+(p[0]-apex[0])*t,apex[1]+(p[1]-apex[1])*t]);
+  html+=`<polygon points="${sec.map(p=>p.join(',')).join(' ')}" class="plane"/>`;
+  html+=`<polygon points="${sec.map(p=>p.join(',')).join(' ')}" class="section-shape"/>`;
+  html+=`<circle class="vertex-dot" cx="${apex[0]}" cy="${apex[1]}" r="6"/>`;
+  base.forEach(p=>html+=`<circle class="vertex-dot" cx="${p[0]}" cy="${p[1]}" r="6"/>`);
+  sec.forEach(p=>html+=`<circle class="section-dot" cx="${p[0]}" cy="${p[1]}" r="6"/>`);
+  svg.innerHTML=html;
+  let names={3:'Triángulo',4:'Cuadrado',5:'Pentágono',6:'Hexágono'};
+  document.getElementById('labResult').textContent=names[n]+' semejante a la base';
+  document.getElementById('labExplanation').textContent='El plano se mantiene paralelo a la base (0°), por eso la sección conserva la forma de la base.';
+}
+['labType','cutHeight'].forEach(id=>document.getElementById(id).addEventListener('input',drawLab));document.getElementById('doCut').onclick=()=>{drawLab();addScore(5,'labUse')};drawLab();
+document.getElementById('labReflection').value=state.reflection||'';document.getElementById('saveLabReflection').onclick=()=>{state.reflection=document.getElementById('labReflection').value.trim();save()};
+
+const bank=[
+['¿Cómo se llama el vértice donde se unen todas las caras laterales?',['Ápice','Base','Arista','Apotema de la base'],'Ápice','El ápice es el vértice especial donde convergen las caras laterales.'],
+['¿Qué elemento es el segmento común entre dos caras?',['Arista','Base','Altura','Ápice'],'Arista','Una arista es el segmento común a dos caras del sólido.'],
+['¿Qué es la base de una pirámide?',['El polígono que sirve de base','El ápice','Una cara lateral','La altura'],'El polígono que sirve de base','La base es el polígono sobre el cual se define y clasifica la pirámide.'],
+['¿Qué caracteriza a la altura de una pirámide?',['Es perpendicular al plano de la base','Está sobre una cara lateral','Es una arista','Une dos vértices de la base'],'Es perpendicular al plano de la base','La altura va desde el ápice perpendicularmente hasta el plano de la base.'],
+['En una pirámide regular, ¿qué es la apotema de la pirámide?',['El segmento del ápice al punto medio de un lado de la base, sobre una cara lateral','El segmento del centro de la base a un lado','La altura interior','Una diagonal de la base'],'El segmento del ápice al punto medio de un lado de la base, sobre una cara lateral','La apotema de la pirámide corresponde a la altura de una cara lateral.'],
+['En una base regular, ¿qué es la apotema de la base?',['El segmento del centro de la base al punto medio de un lado','El segmento del ápice al centro de la base','Una arista lateral','El segmento entre dos vértices'],'El segmento del centro de la base al punto medio de un lado','La apotema de la base pertenece al polígono regular de la base.'],
+['Una pirámide con base triangular se llama...',['Triangular','Cuadrangular','Pentagonal','Hexagonal'],'Triangular','El nombre de la pirámide depende de la forma de su base.'],
+['Una pirámide con base cuadrada se llama...',['Cuadrangular','Triangular','Pentagonal','Hexagonal'],'Cuadrangular','Una base de cuatro lados da lugar a una pirámide cuadrangular.'],
+['Una pirámide con base pentagonal se llama...',['Pentagonal','Triangular','Cuadrangular','Hexagonal'],'Pentagonal','Una base pentagonal determina una pirámide pentagonal.'],
+['Una pirámide con base hexagonal se llama...',['Hexagonal','Pentagonal','Cuadrangular','Triangular'],'Hexagonal','Una base hexagonal determina una pirámide hexagonal.'],
+['¿Cuántas caras laterales tiene una pirámide hexagonal?',['6','5','4','8'],'6','Tiene tantas caras laterales triangulares como lados tiene su base.'],
+['Un corte paralelo a la base en una pirámide cuadrangular produce...',['Un cuadrilátero semejante a la base','Un círculo','Siempre un triángulo','Una esfera'],'Un cuadrilátero semejante a la base','Los cortes paralelos producen secciones semejantes a la base.'],
+['Un corte paralelo a la base en una pirámide hexagonal produce...',['Un hexágono semejante a la base','Un pentágono','Un círculo','Un triángulo'],'Un hexágono semejante a la base','Al ser paralelo, conserva la forma de la base a distinta escala.'],
+['Una sección plana es...',['La figura obtenida al cortar un sólido con un plano','Una arista','Un vértice','Una cara lateral'],'La figura obtenida al cortar un sólido con un plano','La sección es la intersección del sólido con el plano de corte.'],
+['Si el plano no es paralelo a la base...',['La sección puede cambiar según la posición del plano','Siempre aparece un trapecio','Siempre aparece un triángulo','No aparece ninguna figura'],'La sección puede cambiar según la posición del plano','La inclinación y posición del plano influyen en la figura obtenida.'],
+['La regla de los cortes paralelos indica que...',['La sección es semejante a la base','La sección siempre es triangular','La sección siempre es mayor que la base','No se forma un polígono'],'La sección es semejante a la base','Una sección paralela a la base mantiene su forma, aunque cambia de tamaño.'],
+['¿Dónde se encuentra la apotema de la pirámide?',['Sobre una cara lateral','En el centro de la base','Fuera de la pirámide','Solo dentro de la base'],'Sobre una cara lateral','En una pirámide regular, es un segmento contenido en una cara lateral.'],
+['¿Cuántas bases tiene una pirámide?',['Una','Dos','Ninguna','Cuatro'],'Una','Una pirámide posee una base; sus demás caras son laterales.'],
+['Las caras laterales de una pirámide son...',['Triángulos','Círculos','Rectángulos siempre','Pentágonos siempre'],'Triángulos','Todas las caras laterales convergen en el ápice y son triangulares.'],
+['¿Qué segmento representa la distancia perpendicular del ápice al plano de la base?',['Altura','Apotema de la pirámide','Apotema de la base','Arista'],'Altura','La palabra perpendicular distingue la altura de las apotemas.'],
+['Una pirámide pentagonal tiene ¿cuántas caras laterales?',['5','4','6','3'],'5','Cada lado de la base genera una cara lateral triangular.']];
+let quizAnswers=[];document.getElementById('startQuiz').onclick=()=>{let qs=[...bank].sort(()=>Math.random()-.5).slice(0,15);quizAnswers=qs;let area=document.getElementById('quizArea');area.innerHTML='';qs.forEach((q,i)=>{let c=document.createElement('div');c.className='card';c.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p><div class="options">${shuffled(q[1]).map(o=>`<label class="option"><input type="radio" name="quiz${i}" value="${o}"> ${o}</label>`).join('')}</div><div class="quiz-feedback hidden" id="quizfb${i}"></div>`;area.appendChild(c)});let b=document.createElement('button');b.className='btn ok';b.textContent='Calificar evaluación';b.onclick=gradeQuiz;area.appendChild(b)};
+function gradeQuiz(){let correct=0;quizAnswers.forEach((q,i)=>{let a=document.querySelector(`input[name=quiz${i}]:checked`),fb=document.getElementById('quizfb'+i);fb.classList.remove('hidden');if(a&&a.value===q[2]){correct++;fb.innerHTML='<span class="good">✅ Correcto.</span> '+q[3]}else{fb.innerHTML='<span class="bad">❌ '+(a?'Respuesta incorrecta.':'Sin responder.')+'</span> '+q[3]+' <b>Respuesta correcta: '+q[2]+'.</b>'}});let pct=Math.round(correct/quizAnswers.length*100),msg=pct>=90?'Excelente.':pct>=80?'Muy bien.':pct>=70?'Buen trabajo.':'Repasa las secciones anteriores.';let r=document.getElementById('quizResult');r.classList.remove('hidden');r.innerHTML=`<h3>Resultado</h3><p class="result">${correct}/${quizAnswers.length} · ${pct}%</p><p>${msg}</p><p class="muted">Revisa la retroalimentación que aparece debajo de cada pregunta.</p>`;addScore(correct*2,'quizDone')}
+
+const finalItems=['base','face','edge','vertex','height','baseApothem','apothem','apex'];let finalIndex=0, finalDone={};function renderChallenge(){let list=document.getElementById('challengeList');list.innerHTML='';finalItems.forEach(k=>{let s=document.createElement('span');s.className='challenge-pill'+(finalDone[k]?' done':'');s.textContent=parts[k][0];list.appendChild(s)});if(finalIndex<finalItems.length)document.getElementById('finalPrompt').textContent='Busca: '+parts[finalItems[finalIndex]][0].toUpperCase()}
+finalItems.forEach(k=>document.getElementById('f-'+k).addEventListener('click',()=>{let target=finalItems[finalIndex];if(k===target){finalDone[k]=true;finalIndex++;addScore(10,'final'+k);document.getElementById('finalFeedback').innerHTML='<span class="good">✅ Elemento identificado.</span>';renderChallenge();if(finalIndex===finalItems.length)finishFinal()}else document.getElementById('finalFeedback').innerHTML='<span class="bad">❌ Ese no es el elemento solicitado.</span>'}));
+function finishFinal(){let cert=document.getElementById('finalCertificate');cert.classList.remove('hidden');let max=285;let pct=Math.min(100,Math.round(state.score/max*100));let msg=pct>=90?'Excelente.':pct>=80?'Muy bien.':pct>=70?'Buen trabajo.':'Repasa las secciones anteriores.';document.getElementById('finalScoreText').textContent=`Puntuación total: ${state.score} puntos · Logro aproximado: ${pct}% · ${msg}`;document.getElementById('predictionCompare').textContent=state.prediction?`Tu predicción inicial fue: “${state.prediction}”. Ahora compárala con lo que descubriste en el laboratorio.`:'No guardaste una predicción inicial, pero puedes volver a la pestaña 1 para hacerlo.';state.doneTabs[8]=true;save()}
+renderChallenge();renderScore();showTab(current);
+</script>
+</body>
+</html>
